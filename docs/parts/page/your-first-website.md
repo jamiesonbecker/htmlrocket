@@ -6,39 +6,6 @@ or want to learn by building something real.
   <a href="{{base_url}}starter-site/">Starter Site</a> and copy the files.
 </div>
 
-<div class="path-split">
-  <div class="path-card path-card-beginner">
-    <h3>Start Here If You Are New</h3>
-    <p>Learn the basics, copy the starter files, and get a cheerful first site online fast.</p>
-    <a href="{{base_url}}starter-site/">Go to Starter Site →</a>
-  </div>
-  <div class="path-card path-card-pro">
-    <h3>Start Here If You Already Know HTML</h3>
-    <p>Jump straight to project structure, deployment, and production-minded usage without the kid-gloves walkthrough.</p>
-    <a href="{{base_url}}why-pros/">Why Pros Use htmlRocket →</a><br>
-    <a href="{{base_url}}deployment/">Go to Deployment →</a><br>
-    <a href="{{base_url}}example-site/">See Example Site →</a><br>
-    <a href="{{base_url}}configuration/">See Configuration →</a>
-  </div>
-</div>
-
-## Two Ways To Use htmlRocket
-
-<div class="pro-grid">
-  <div class="pro-card">
-    <strong>Beginner path</strong>
-    Copy the starter site, change the words and pictures, and learn HTML by building.
-  </div>
-  <div class="pro-card">
-    <strong>Professional path</strong>
-    Use route shells, reusable parts, config, and a boring deployment step for a real static site workflow.
-  </div>
-  <div class="pro-card">
-    <strong>Same tool, different depth</strong>
-    The beginner path is not a toy mode. It is the same generator, just explained more gently.
-  </div>
-</div>
-
 <div class="rainbow-band">
   <div class="rainbow-card">
     <strong>1. Install</strong>
@@ -55,26 +22,6 @@ or want to learn by building something real.
   <div class="rainbow-card">
     <strong>4. Share</strong>
     Open the built page and show somebody.
-  </div>
-</div>
-
-<div class="hero-burst">
-  <div class="hero-card hero-card-primary">
-    <strong>Write a page.</strong><br>
-    Put your HTML in <code>src/</code>.
-  </div>
-  <div class="hero-card">
-    <strong>Add reusable pieces.</strong><br>
-    Put headers and footers in <code>parts/</code>.
-  </div>
-  <div class="hero-card">
-    <strong>See the result fast.</strong><br>
-    htmlRocket builds the website into <code>final/</code>.
-  </div>
-  <div class="hero-card hero-card-action">
-    <strong>Want the easiest start?</strong><br>
-    Use the colorful starter kit with copy-paste files.<br>
-    <a href="{{base_url}}starter-site/">Go to Starter Site →</a>
   </div>
 </div>
 
@@ -111,25 +58,6 @@ You do not need to learn a giant framework first.
 1. Install htmlRocket.
 2. Run `htmlrocket --setup` in an empty folder.
 3. Put a page in `src/` and open the built site.
-
-<div class="journey-path">
-  <div class="journey-step">
-    <strong>First</strong>
-    Install htmlRocket so the command works.
-  </div>
-  <div class="journey-step">
-    <strong>Next</strong>
-    Copy the starter page and starter CSS.
-  </div>
-  <div class="journey-step">
-    <strong>Then</strong>
-    Change the words, colors, and pictures to make it yours.
-  </div>
-  <div class="journey-step">
-    <strong>After that</strong>
-    Add more pages when you feel ready.
-  </div>
-</div>
 
 ## Your First 15 Minutes
 

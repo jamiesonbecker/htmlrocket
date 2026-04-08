@@ -34,16 +34,6 @@ htmlRocket is friendly to beginners, but that does not make it a toy.
   </div>
 </div>
 
-## Good Use Cases
-
-- docs sites
-- marketing sites
-- personal sites
-- small company sites
-- content-heavy static sites
-- blogs and article archives
-- sites where "simple, fast, and understandable" beats "maximally configurable"
-
 ## What htmlRocket Optimizes For
 
 1. source files that look like normal files
@@ -60,18 +50,6 @@ htmlRocket is friendly to beginners, but that does not make it a toy.
 - abstracting away how the site is built
 
 That is not a weakness. It is the reason the tool stays small and understandable.
-
-## The Real Tradeoff
-
-htmlRocket gives up some abstraction in exchange for:
-
-- less machinery
-- fewer moving parts
-- easier debugging
-- simpler docs
-- cleaner onboarding
-
-If you already know HTML and filesystems, that tradeoff can be a feature rather than a limitation.
 
 ## Related Pages
 
