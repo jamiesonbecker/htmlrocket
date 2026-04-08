@@ -496,7 +496,7 @@ func processSiteConfig() error {
 
 func writeSiteConfig() error {
 
-	if _, err := os.Stat(ConfigDir); os.IsNotExist(err) {
+	if _, err := os.Stat(ConfigFilename); os.IsNotExist(err) {
 
 		// write SiteConfig to the config file
 		configFile, err := yaml.Marshal(&SiteConfig)
@@ -617,6 +617,13 @@ vendor/
 }
 
 func mainProcessLoop(srcDir, partsDir, finalDir string) error {
+	finalFilenamesMutex.Lock()
+	finalFilenames = nil
+	finalFilenamesMutex.Unlock()
+
+	frontMatterLock.Lock()
+	frontMatters = make(map[string]map[string]string)
+	frontMatterLock.Unlock()
 
 	// read the site config file (mutex not needed yet)
 	SiteConfig = SiteConfigStruct{
@@ -792,17 +799,13 @@ func contains(array []string, str string) bool {
 // given a multi-line string (content) containing another string (keyName),
 // determine the identation of the line containing keyName.
 func getIndent(content, keyName string) string {
-	built := ""
-	lines := strings.Split(content, string([]byte{'\n'}))
-	for i, line := range lines {
+	lines := strings.Split(content, "\n")
+	for _, line := range lines {
 		if strings.Contains(line, keyName) {
-			if i > 0 {
-				built = strings.Repeat("\t", len(lines[i])-len(strings.TrimLeft(lines[i], "\t")))
-				break
-			}
+			return line[:len(line)-len(strings.TrimLeft(line, " \t"))]
 		}
 	}
-	return built
+	return ""
 }
 
 // indent the content by the number of spaces in the indent string
@@ -900,7 +903,8 @@ func copyFile(source, destination string) error {
 
 func main() {
 
-	fmt.Println("\n"+Green+"[i] htmlrocket", version+Reset, "\n")
+	fmt.Println("\n"+Green+"[i] htmlrocket", version+Reset)
+	fmt.Println("")
 
 	// Get the src directory and the parts directory from the command line.
 	srcDir, partsDir, finalDir := parseCommandLine()

@@ -56,7 +56,22 @@ htmlRocket will also create `.gitignore` and `README.md` files if they do not ex
 
 htmlRocket will not overwrite existing files, except in the final/ directory, which is always overwritten.
 
-Each HTML or Markdown file can contain "front matter", which is key-value pairs at the top of the file, with three dashes between it and the rest of the file. For example:
+By default, htmlRocket also rewrites page-style outputs into directory-style
+URLs. For example:
+
+```text
+src/getting-started.md     -> final/getting-started/index.html
+src/about.html             -> final/about/index.html
+src/blog/README.md         -> final/blog/index.html
+```
+
+That means your internal links should usually target clean paths like
+`/getting-started/` instead of `/getting-started.html`. If you prefer flat
+filenames, set `never_convert_index_to_subdirs: true`.
+
+Each HTML or Markdown file can contain simple front matter, which is a block of
+top-of-file key-value pairs separated from the rest of the file by `---`. For
+example:
 
 ```yaml
 ---
@@ -70,7 +85,8 @@ Created on {{date}}
 </html>
 ```
 
-The front matter is parsed as YAML, and the values are available to the template as variables. The above example would be rendered as:
+htmlRocket parses this as a lightweight key-value header and makes those values
+available to the template as variables. The above example would be rendered as:
 
 ```html
 <!DOCTYPE html>
@@ -110,11 +126,16 @@ The above example would be rendered as:
 </html>
 ```
 
-It's important to realize that parts are rendered RECURSIVELY. That means that
-parts can always contain other parts, and in fact the recursion can be
-infinite, because htmlRocket will loop until all parts are rendered and stop
-when completed. This is useful for things like navigation bars, which can
-contain other parts, which can contain other parts, etc.
+It's important to realize that parts are resolved by repeated in-memory
+substitution until the content stops changing. This is not recursion in the
+usual "runaway call stack" sense. htmlRocket keeps rewriting the current page
+content until every available part replacement has settled into a final result.
+
+That means parts can contain other parts arbitrarily deeply, and htmlRocket
+will keep expanding them until the page reaches a fixed point. Because the
+engine is operating on a finite set of already-loaded strings in memory, this
+process is bounded and remains extremely fast. This is useful for things like
+navigation bars, layouts, wrappers, and other deep composition patterns.
 
 This makes htmlRocket very powerful, and because all parts are read into
 memory, very, very fast. Even large production websites should be rebuilt in
@@ -156,6 +177,11 @@ processed_extensions:
     - html
     - md
 ```
+
+Configuration is intentionally read from a fixed location. htmlRocket expects a
+site to use `src/`, `parts/`, `final/`, and `htmlrocket/config.yaml`. That
+keeps setup explicit, keeps the implementation small, and avoids spending speed
+and complexity on path indirection.
 
 ### global_front_matter
 
@@ -201,6 +227,10 @@ markdown, you could remove .md).
 htmlRocket is designed to be the last static site generator you will ever
 need!
 
+The watcher intentionally rebuilds the entire site after each relevant file
+change. Partial rebuilds are possible in theory, but in practice the full build
+is fast enough that the simpler and more reliable whole-site rebuild wins.
+
 ## Roadmap
 
  *  optionally, track and list when parts haven't been used.
@@ -239,7 +269,8 @@ need!
 
     And, then, presuming there were files in `parts/` named
     `html-page-begin.html` and `html-page-end.html`, those tags would get
-    replaced as well (and so on to infinity).
+    replaced as well. htmlRocket keeps doing that until the rendered content
+    stops changing.
 
 3.  Don't forget that files in subdirectories under `parts/` will get
     replaced as `subdir1.subdir2.filename`.

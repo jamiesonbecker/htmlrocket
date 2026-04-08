@@ -1,6 +1,7 @@
 # .gitignore
 # ignore final built directory
 final/
+docs/final/
 
 # ignore backend configuration
 backend.yaml
@@ -22,3 +23,4 @@ vendor/
 *.pyo
 
 build.sh
+htmlrocket

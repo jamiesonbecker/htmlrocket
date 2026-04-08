@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    color: #1f2933;
+    background: #f5f1e8;
+}
+
+header,
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+header {
+    padding-top: 48px;
+    border-bottom: 1px solid #d7cbb1;
+}
+
+h1,
+h2 {
+    line-height: 1.1;
+}
+
+code {
+    background: #ece3d0;
+    padding: 0.1em 0.3em;
+}
