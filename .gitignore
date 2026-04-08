@@ -1,0 +1,24 @@
+# .gitignore
+# ignore final built directory
+final/
+
+# ignore backend configuration
+backend.yaml
+
+# ignore cache, log, and temporary files
+cache/
+*.sw?
+*.DS_Store
+__MACOSX
+.bundle/
+vendor/
+*~
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*.pyc
+*.pyo
+
+build.sh
