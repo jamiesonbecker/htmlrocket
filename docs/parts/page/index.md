@@ -1,6 +1,6 @@
 <div class="landing-hero">
-  <h2>Static sites without the giant toolchain.</h2>
-  <p>htmlRocket lets you write normal HTML, reuse parts, build fast, and ship a boring static artifact. It is simple enough for kids to start with and solid enough for pros who want less machinery.</p>
+  <h2>Build a website with plain HTML.</h2>
+  <p>Write pages in <code>src/</code>, reuse headers and footers from <code>parts/</code>, run htmlRocket, and get a finished site in <code>final/</code>. It is easy enough for a first website and solid enough for real production sites.</p>
   <div class="cta-row">
     <a class="cta-button cta-button-primary" href="{{base_url}}your-first-website/">Start Your First Website</a>
     <a class="cta-button cta-button-secondary" href="{{base_url}}why-pros/">Why Pros Use htmlRocket</a>
@@ -49,20 +49,20 @@ htmlRocket is a good fit for docs sites, marketing pages, personal sites, small 
 <div class="path-split">
   <div class="path-card path-card-beginner">
     <h3>For Kids And Newbies</h3>
-    <p>Start with a colorful first website, copy-paste starter files, and learn HTML by building.</p>
+    <p>Start with a simple first site, copy a few starter files, and learn HTML by changing something real.</p>
     <a href="{{base_url}}your-first-website/">Start Your First Website →</a><br>
     <a href="{{base_url}}starter-site/">Open Starter Site →</a>
   </div>
   <div class="path-card path-card-pro">
     <h3>For Pros</h3>
-    <p>See why htmlRocket is useful for real work, then jump into deployment, config, and project shape.</p>
+    <p>See the project shape, deployment model, and why a smaller tool can be better for real static-site work.</p>
     <a href="{{base_url}}why-pros/">Why Pros Use htmlRocket →</a><br>
     <a href="{{base_url}}deployment/">Go to Deployment →</a><br>
     <a href="{{base_url}}example-site/">See Example Site →</a>
   </div>
   <div class="path-card path-card-pro">
     <h3>For Agents</h3>
-    <p>Get the compact reference, the project shape, and the key behavior rules without the human-friendly walkaround.</p>
+    <p>Get the compact reference, the directory layout, and the key behavior rules without the human walkthrough.</p>
     <a href="{{base_url}}for-agents/">Go to For Agents →</a><br>
     <a href="{{base_url}}llm-reference/">Open LLM Reference →</a>
   </div>
