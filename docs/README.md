@@ -38,6 +38,24 @@ htmlrocket --setup
 
 This creates the expected folders and starts watching for changes.
 
+If you want to build once and exit without watching, use:
+
+```sh
+htmlrocket --once
+```
+
+You can combine them:
+
+```sh
+htmlrocket --setup --once
+```
+
+## Command Line Switches
+
+- `--setup` creates the expected folders and starter files if they do not exist
+- `--once` builds the site one time and exits without starting the watcher
+- `--help` prints the embedded README and usage help
+
 
 ## Contributing
 If you find a bug or have a feature request, please create an issue on GitHub.

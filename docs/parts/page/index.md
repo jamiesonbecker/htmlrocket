@@ -108,7 +108,11 @@ If you want a super-simple HTML page first, read [HTML Basics]({{base_url}}html-
   in a little more detail.
 - Read [Install]({{base_url}}install/) for `go build`, `go install`, and the
   hosted Linux binary.
+- Read [Command Line]({{base_url}}command-line/) if you want the switches in
+  one short page.
 - Read [HTML Basics]({{base_url}}html-basics/) if you want a beginner-friendly
   page primer.
+- Read [Starter Site]({{base_url}}starter-site/) if you want copy-paste files
+  that already look nice.
 - Read [Example Site]({{base_url}}example-site/) for a concrete project shape.
 - Read [Parts And Layouts]({{base_url}}parts-and-layouts/) for composition.

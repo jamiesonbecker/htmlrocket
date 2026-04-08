@@ -1,11 +1,43 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 )
+
+func TestParseArgsRecognizesSupportedFlags(t *testing.T) {
+	got, err := parseArgs([]string{"htmlrocket", "--setup", "--once", "--help"})
+	if err != nil {
+		t.Fatalf("parseArgs() error = %v", err)
+	}
+
+	if !got.Setup || !got.Once || !got.Help {
+		t.Fatalf("parseArgs() = %+v, want all supported flags enabled", got)
+	}
+}
+
+func TestParseArgsRejectsUnknownFlags(t *testing.T) {
+	_, err := parseArgs([]string{"htmlrocket", "--wat"})
+	if err == nil {
+		t.Fatal("parseArgs() expected error for unknown flag")
+	}
+
+	if !strings.Contains(err.Error(), "unknown argument") {
+		t.Fatalf("parseArgs() error = %v, want unknown argument error", err)
+	}
+}
+
+func TestGetUsageMentionsAllFlags(t *testing.T) {
+	usage := getUsage()
+	for _, flag := range []string{"--setup", "--once", "--help"} {
+		if !strings.Contains(usage, flag) {
+			t.Fatalf("usage missing %q: %s", flag, usage)
+		}
+	}
+}
 
 func TestGenerateOutputFilename(t *testing.T) {
 	tmpDir := t.TempDir()
@@ -181,4 +213,52 @@ func TestMainProcessLoopResetsStateAndCleansOutputs(t *testing.T) {
 	if !strings.Contains(frontMatterDump, "src/contact.md") {
 		t.Fatalf("expected new front matter to be written: %q", frontMatterDump)
 	}
+}
+
+func TestParseCommandLineCreatesSiteDuringSetupOnce(t *testing.T) {
+	tmpDir := t.TempDir()
+	prevDir, err := os.Getwd()
+	if err != nil {
+		t.Fatalf("Getwd() error = %v", err)
+	}
+	prevArgs := os.Args
+	defer func() {
+		os.Args = prevArgs
+		_ = os.Chdir(prevDir)
+	}()
+
+	if err := os.Chdir(tmpDir); err != nil {
+		t.Fatalf("Chdir(%q) error = %v", tmpDir, err)
+	}
+
+	os.Args = []string{"htmlrocket", "--setup", "--once"}
+	options, srcDir, partsDir, finalDir := parseCommandLine()
+
+	if !options.Setup || !options.Once {
+		t.Fatalf("options = %+v, want setup and once enabled", options)
+	}
+
+	if srcDir != "src" || partsDir != "parts" || finalDir != "final" {
+		t.Fatalf("dirs = %q %q %q", srcDir, partsDir, finalDir)
+	}
+
+	for _, dir := range []string{"src", "parts", "final", "htmlrocket"} {
+		if info, err := os.Stat(dir); err != nil || !info.IsDir() {
+			t.Fatalf("expected %s to exist after setup: info=%v err=%v", dir, info, err)
+		}
+	}
+
+	if _, err := os.Stat("README.md"); err != nil {
+		t.Fatalf("expected README.md to be written during setup: %v", err)
+	}
+
+	if _, err := os.Stat(".gitignore"); err != nil {
+		t.Fatalf("expected .gitignore to be written during setup: %v", err)
+	}
+}
+
+func Example_getUsage() {
+	fmt.Println(strings.Contains(getUsage(), "--once"))
+	// Output:
+	// true
 }

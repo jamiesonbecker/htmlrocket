@@ -522,13 +522,58 @@ func exitIfMissingDir(dirName string) {
 	// print README to stdout
 	fmt.Println(README)
 	fmt.Println(Red + "error: " + dirName + " does not exist" + Reset)
-	fmt.Println("usage: htmlrocket [--setup]")
+	fmt.Println(getUsage())
 	os.Exit(1)
 }
 
-func parseCommandLine() (string, string, string) {
+type CLIOptions struct {
+	Help  bool
+	Once  bool
+	Setup bool
+}
+
+func getUsage() string {
+	return `usage: htmlrocket [--setup] [--once] [--help]
+
+  --setup   create the expected site folders and starter files if missing
+  --once    build once and exit without watching for changes
+  --help    show this help text`
+}
+
+func parseArgs(args []string) (CLIOptions, error) {
+	options := CLIOptions{}
+
+	for _, arg := range args[1:] {
+		switch arg {
+		case "--help", "-h":
+			options.Help = true
+		case "--once":
+			options.Once = true
+		case "--setup":
+			options.Setup = true
+		default:
+			return options, fmt.Errorf("unknown argument: %s", arg)
+		}
+	}
+
+	return options, nil
+}
+
+func parseCommandLine() (CLIOptions, string, string, string) {
 
 	var err error
+	options, err := parseArgs(os.Args)
+	if err != nil {
+		fmt.Println(Red + err.Error() + Reset)
+		fmt.Println(getUsage())
+		os.Exit(1)
+	}
+
+	if options.Help {
+		fmt.Println(README)
+		fmt.Println(getUsage())
+		os.Exit(0)
+	}
 
 	srcDir := "src/"
 	partsDir := "parts/"
@@ -539,7 +584,7 @@ func parseCommandLine() (string, string, string) {
 	// and if the user is not running the "--setup" command,
 	// then exit with an error message and usage information
 	// check for --setup
-	if !contains(os.Args, "--setup") {
+	if !options.Setup {
 		for _, dir := range []string{srcDir, partsDir, finalDir, ConfigDir} {
 			if _, err := os.Stat(dir); err != nil {
 				exitIfMissingDir(dir)
@@ -613,7 +658,7 @@ vendor/
 	partsDir = strings.TrimSuffix(partsDir, "/")
 	finalDir = strings.TrimSuffix(finalDir, "/")
 
-	return srcDir, partsDir, finalDir
+	return options, srcDir, partsDir, finalDir
 }
 
 func mainProcessLoop(srcDir, partsDir, finalDir string) error {
@@ -907,12 +952,17 @@ func main() {
 	fmt.Println("")
 
 	// Get the src directory and the parts directory from the command line.
-	srcDir, partsDir, finalDir := parseCommandLine()
+	options, srcDir, partsDir, finalDir := parseCommandLine()
 
 	// start the main process loop
 	err := mainProcessLoop(srcDir, partsDir, finalDir)
 	if err != nil {
 		log.Fatal(Red + "error during main(1): " + err.Error() + Reset)
+	}
+
+	if options.Once {
+		fmt.Println(Orange+"[i]"+Reset, Orange+"Build finished; exiting because --once was set."+Reset)
+		return
 	}
 
 	// watch for changes to the src or parts directory
