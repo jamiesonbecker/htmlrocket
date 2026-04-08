@@ -6,6 +6,20 @@ or want to learn by building something real.
   <a href="{{base_url}}starter-site/">Starter Site</a> and copy the files.
 </div>
 
+<div class="path-split">
+  <div class="path-card path-card-beginner">
+    <h3>Start Here If You Are New</h3>
+    <p>Learn the basics, copy the starter files, and get a cheerful first site online fast.</p>
+    <a href="{{base_url}}starter-site/">Go to Starter Site →</a>
+  </div>
+  <div class="path-card path-card-pro">
+    <h3>Start Here If You Already Know HTML</h3>
+    <p>Jump to the project shape, parts, config, and deployment path without the beginner walkthrough.</p>
+    <a href="{{base_url}}deployment/">Go to Deployment →</a><br>
+    <a href="{{base_url}}example-site/">See Example Site →</a>
+  </div>
+</div>
+
 <div class="rainbow-band">
   <div class="rainbow-card">
     <strong>1. Install</strong>
