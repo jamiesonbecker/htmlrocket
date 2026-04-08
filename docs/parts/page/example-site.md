@@ -19,6 +19,12 @@ htmlrocket/
   config.yaml
 ```
 
+<div class="journey-banner">
+  <strong>What this pattern gives you:</strong> tiny route files in
+  <code>src/</code>, reusable wrappers in <code>parts/</code>, and clean URLs
+  without extra machinery.
+</div>
+
 ## Route Shells
 
 Keep route shells in `src/`. They define metadata and decide which parts are
@@ -31,9 +37,9 @@ Example `src/pricing.html`:
 title: Pricing
 description: Plans and billing details.
 ---
-{{site.doc-begin}}
-{{page.pricing}}
-{{site.doc-end}}
+{{ site.doc-begin }}
+{{ page.pricing }}
+{{ site.doc-end }}
 ```
 
 ## Shared Chrome
@@ -73,3 +79,24 @@ will be copied through to `final/`.
 - reusable page chrome
 - Markdown-authored content where it helps
 - clean URLs without extra machinery
+
+## What You Would Build Step By Step
+
+<div class="rainbow-band">
+  <div class="rainbow-card">
+    <strong>First</strong>
+    Make <code>src/index.html</code> and get one page working.
+  </div>
+  <div class="rainbow-card">
+    <strong>Next</strong>
+    Move the repeated header and footer into <code>parts/site/</code>.
+  </div>
+  <div class="rainbow-card">
+    <strong>Then</strong>
+    Put longer writing into <code>parts/page/*.md</code>.
+  </div>
+  <div class="rainbow-card">
+    <strong>After that</strong>
+    Add more route shells in <code>src/</code> for new pages.
+  </div>
+</div>

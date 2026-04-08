@@ -29,6 +29,23 @@ The goal is simple:
   </div>
 </div>
 
+## What You Will Have In The End
+
+<div class="cheer-grid">
+  <div class="cheer-card">
+    <strong>A home page</strong><br>
+    With a title, a short welcome message, and your own favorite things.
+  </div>
+  <div class="cheer-card">
+    <strong>A header and footer</strong><br>
+    So your site already feels like a real multi-page website.
+  </div>
+  <div class="cheer-card">
+    <strong>An art gallery</strong><br>
+    With image cards that resize nicely and look tidy on small screens.
+  </div>
+</div>
+
 ## The Idea
 
 <div class="kid-diagram">
@@ -315,3 +332,10 @@ Then open `http://127.0.0.1:8000/`.
 - change the favorite-things list
 - change the image filenames to match your own pictures
 - add a new card with a story or a link page
+
+## Then Make It Yours
+
+1. change the title and description
+2. add your own drawings or photos in `src/art/`
+3. change the colors in `src/style.css`
+4. add an `about.html` page when you feel ready

@@ -105,6 +105,23 @@ You do not need to learn a giant framework first.
 3. Change the title, the list, and the artwork names.
 4. Run `htmlrocket --setup` and refresh the browser.
 
+## What You Are Building
+
+<div class="step-strip">
+  <div class="step-card">
+    <strong>A real homepage</strong>
+    Not just a blank demo file.
+  </div>
+  <div class="step-card">
+    <strong>A reusable layout</strong>
+    Header and footer parts you can use on more pages later.
+  </div>
+  <div class="step-card">
+    <strong>A colorful gallery</strong>
+    A good first place to show artwork, projects, or photos.
+  </div>
+</div>
+
 ## First Page Example
 
 This is a perfectly fine first page:
