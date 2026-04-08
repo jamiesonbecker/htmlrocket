@@ -13,7 +13,7 @@ parts/header.html
 you can use it in a page with:
 
 ```html
-{{header}}
+&#123;&#123;header&#125;&#125;
 ```
 
 <div class="step-strip">
@@ -23,7 +23,7 @@ you can use it in a page with:
   </div>
   <div class="step-card">
     <strong>Use the name</strong>
-    Drop <code>{{header}}</code> into a page.
+    Drop <code>&#123;&#123;header&#125;&#125;</code> into a page.
   </div>
   <div class="step-card">
     <strong>Build</strong>
@@ -42,14 +42,14 @@ parts/forms/signin.html
 you can use:
 
 ```html
-{{forms.signin}}
+&#123;&#123;forms.signin&#125;&#125;
 ```
 
 <div class="path-example">
   <div class="path-row">
     <code>parts/forms/signin.html</code>
     <span class="arrow">→</span>
-    <code>{{forms.signin}}</code>
+    <code>&#123;&#123;forms.signin&#125;&#125;</code>
   </div>
 </div>
 
@@ -67,9 +67,9 @@ A page shell can be very small:
 ---
 title: About
 ---
-{{ site.doc-begin }}
-{{ page.about }}
-{{ site.doc-end }}
+&#123;&#123; site.doc-begin &#125;&#125;
+&#123;&#123; page.about &#125;&#125;
+&#123;&#123; site.doc-end &#125;&#125;
 ```
 
 Then the longer page content can live in a Markdown part such as
@@ -82,7 +82,7 @@ Part names are always based on the full path from `parts/`.
 That means:
 
 ```text
-parts/forms/signin.html -> {{ forms.signin }}
+parts/forms/signin.html -> &#123;&#123; forms.signin &#125;&#125;
 ```
 
 There is no relative lookup.

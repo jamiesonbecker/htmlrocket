@@ -137,13 +137,13 @@ then you can use it in a page like this:
 <!DOCTYPE html>
 <html>
 <body>
-  {{header}}
+  &#123;&#123;header&#125;&#125;
   <p>Welcome to my site.</p>
 </body>
 </html>
 ```
 
-That `{{header}}` works like a simple include.
+That <code>&#123;&#123;header&#125;&#125;</code> works like a simple include.
 
 ## If You Are New To HTML
 

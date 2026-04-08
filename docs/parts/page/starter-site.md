@@ -1,12 +1,5 @@
 This page gives you starter files you can copy into a new htmlRocket site.
 
-The goal is simple:
-
-- bright and friendly
-- easy to edit
-- nice enough to show your family
-- good for artwork, photos, and little projects
-
 <div class="journey-banner">
   <strong>Good beginner order:</strong>
   <a href="{{base_url}}install/">Install</a> →
@@ -14,37 +7,7 @@ The goal is simple:
   <a href="{{base_url}}getting-started/">learn the folders</a>
 </div>
 
-<div class="rainbow-band">
-  <div class="rainbow-card">
-    <strong>Easy win</strong>
-    You can copy these files first and understand every detail later.
-  </div>
-  <div class="rainbow-card">
-    <strong>Looks nice fast</strong>
-    The CSS is cheerful but still clean enough for a real personal site.
-  </div>
-  <div class="rainbow-card">
-    <strong>Good for art</strong>
-    The gallery cards keep images responsive and tidy.
-  </div>
-</div>
-
-## What You Will Have In The End
-
-<div class="cheer-grid">
-  <div class="cheer-card">
-    <strong>A home page</strong><br>
-    With a title, a short welcome message, and your own favorite things.
-  </div>
-  <div class="cheer-card">
-    <strong>A header and footer</strong><br>
-    So your site already feels like a real multi-page website.
-  </div>
-  <div class="cheer-card">
-    <strong>An art gallery</strong><br>
-    With image cards that resize nicely and look tidy on small screens.
-  </div>
-</div>
+This starter gives you a homepage, a header, a footer, and a simple art gallery. Copy it first, then change the words, colors, and pictures to make it yours.
 
 <div class="browser-demo">
   <div class="browser-demo-bar">
@@ -84,39 +47,7 @@ The goal is simple:
   </div>
 </div>
 
-## How It Comes Together
-
-<div class="build-steps">
-  <div class="build-step">
-    <strong>Step 1</strong>
-    Copy the starter page, starter CSS, header, and footer.
-  </div>
-  <div class="build-step">
-    <strong>Step 2</strong>
-    Change the title, list items, and image names to match your own site.
-  </div>
-  <div class="build-step">
-    <strong>Step 3</strong>
-    Put your own images in <code>src/art/</code> and refresh the page.
-  </div>
-</div>
-
 ## Step 1: Make These Files
-
-<div class="step-strip">
-  <div class="step-card">
-    <strong>Page</strong>
-    Put your main page in <code>src/index.html</code>.
-  </div>
-  <div class="step-card">
-    <strong>Style</strong>
-    Put the cheerful CSS in <code>src/style.css</code>.
-  </div>
-  <div class="step-card">
-    <strong>Pieces</strong>
-    Put header and footer parts in <code>parts/</code>.
-  </div>
-</div>
 
 ```text
 src/index.html
@@ -137,17 +68,17 @@ description: Drawings, ideas, and fun links.
 <!DOCTYPE html>
 <html>
 <head>
-  <title>{{title}}</title>
-  <meta name="description" content="{{description}}">
+  <title>&#123;&#123;title&#125;&#125;</title>
+  <meta name="description" content="&#123;&#123;description&#125;&#125;">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  {{header}}
+  &#123;&#123;header&#125;&#125;
 
   <main class="page">
     <section class="hero">
       <p class="eyebrow">Made with htmlRocket</p>
-      <h1>{{title}}</h1>
+      <h1>&#123;&#123;title&#125;&#125;</h1>
       <p class="lede">Welcome to my website. I can write stories, share drawings, and make new pages whenever I want.</p>
     </section>
 
@@ -175,7 +106,7 @@ description: Drawings, ideas, and fun links.
     </section>
   </main>
 
-  {{footer}}
+  &#123;&#123;footer&#125;&#125;
 </body>
 </html>
 ```
@@ -188,7 +119,7 @@ Save this as `parts/header.html`:
 <header class="site-header-box">
   <div>
     <p class="tiny-tag">hello internet</p>
-    <h1 class="site-title-big">{{title}}</h1>
+    <h1 class="site-title-big">&#123;&#123;title&#125;&#125;</h1>
   </div>
   <nav class="site-nav">
     <a href="/">Home</a>
@@ -368,10 +299,3 @@ Then open `http://127.0.0.1:8000/`.
 - change the favorite-things list
 - change the image filenames to match your own pictures
 - add a new card with a story or a link page
-
-## Then Make It Yours
-
-1. change the title and description
-2. add your own drawings or photos in `src/art/`
-3. change the colors in `src/style.css`
-4. add an `about.html` page when you feel ready

@@ -37,9 +37,9 @@ Example `src/pricing.html`:
 title: Pricing
 description: Plans and billing details.
 ---
-{{ site.doc-begin }}
-{{ page.pricing }}
-{{ site.doc-end }}
+&#123;&#123; site.doc-begin &#125;&#125;
+&#123;&#123; page.pricing &#125;&#125;
+&#123;&#123; site.doc-end &#125;&#125;
 ```
 
 ## Shared Chrome
