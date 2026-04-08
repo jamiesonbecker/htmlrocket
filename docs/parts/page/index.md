@@ -8,49 +8,18 @@
   </div>
 </div>
 
-<div class="journey-banner">
-  <strong>Three entry points:</strong> start with the beginner path, jump straight to the pro path, or send an agent directly to the compact reference path.
-</div>
-
 <div class="comparison-strip">
   <div class="comparison-item">
-    <strong>Simpler than framework-heavy stacks</strong>
-    Plain files, fixed structure, and less setup friction.
+    <strong>Write plain files</strong>
+    HTML in <code>src/</code>, reusable pieces in <code>parts/</code>, built site in <code>final/</code>.
   </div>
   <div class="comparison-item">
-    <strong>Less machinery than Node-first workflows</strong>
-    No bundler stack required for the core workflow.
+    <strong>Build fast</strong>
+    Whole-site rebuilds stay simple, predictable, and fast enough to use all day.
   </div>
   <div class="comparison-item">
-    <strong>More direct than giant static-site platforms</strong>
-    Route shells, parts, and a built output directory you can reason about.
-  </div>
-</div>
-
-## What It Is
-
-htmlRocket is for people who want:
-
-- plain HTML files
-- reusable layout pieces
-- fast whole-site rebuilds
-- simple deployment
-- a tool that is easy to explain
-
-## Why You Might Want It
-
-<div class="pro-grid">
-  <div class="pro-card">
-    <strong>Less machinery</strong>
-    No Node toolchain required for the core workflow.
-  </div>
-  <div class="pro-card">
-    <strong>Easy to teach</strong>
-    The project shape is fixed and understandable.
-  </div>
-  <div class="pro-card">
-    <strong>Good for real sites</strong>
-    Docs, marketing, personal sites, blogs, and content-heavy static pages.
+    <strong>Deploy boring static output</strong>
+    The result is just files you can serve from nginx, S3, a CDN, or anywhere else.
   </div>
 </div>
 
@@ -72,6 +41,8 @@ htmlRocket is for people who want:
     <code>final/</code>
   </div>
 </div>
+
+htmlRocket is a good fit for docs sites, marketing pages, personal sites, small company sites, and static blogs. It is especially good when you want less machinery, a fixed project shape, and deploys that are easy to reason about.
 
 ## Pick Your Path
 
@@ -95,22 +66,4 @@ htmlRocket is for people who want:
     <a href="{{base_url}}for-agents/">Go to For Agents →</a><br>
     <a href="{{base_url}}llm-reference/">Open LLM Reference →</a>
   </div>
-</div>
-
-## Good Fits
-
-- docs sites
-- marketing sites
-- personal sites
-- small company sites
-- blogs and content archives
-- teams that want boring, understandable static-site tooling
-
-## Start Here
-
-<div class="cta-ribbon">
-  New to HTML? Start with
-  <a href="{{base_url}}your-first-website/">Your First Website</a>.
-  Already know HTML? Start with
-  <a href="{{base_url}}why-pros/">Why Pros Use htmlRocket</a>.
 </div>
