@@ -2,6 +2,7 @@
 # ignore final built directory
 final/
 docs/final/
+docs/src/downloads/
 
 # ignore backend configuration
 backend.yaml

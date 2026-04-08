@@ -1,6 +1,11 @@
 # htmlRocket
 
-htmlRocket is a static site generator written in Go. It is designed to be fast, easy to use, and flexible. htmlRocket provides a simple way to generate static websites from a collection of markdown files.
+htmlRocket is a fast static-site generator for people who want to write normal
+HTML, sprinkle in Markdown where it helps, reuse partials, and get clean output
+without adopting a heavy framework.
+
+You put pages in `src/`, reusable pieces in `parts/`, and htmlRocket builds the
+site into `final/`.
 
 
 ## Getting Started

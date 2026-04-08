@@ -1,30 +1,58 @@
-htmlRocket is a small Go static-site generator built around a few deliberate
-choices:
+htmlRocket is for people who want to build a static site with normal HTML,
+lightweight Markdown, and reusable partials without buying into a giant theme
+system or framework.
 
-- pages come from `src/`
-- reusable pieces come from `parts/`
-- the build output goes to `final/`
-- changes trigger a full rebuild because the full rebuild is already fast
+You write pages in `src/`, keep reusable pieces in `parts/`, and htmlRocket
+builds the final site into `final/`.
 
-The engine loads parts into memory, converts Markdown where needed, and then
-keeps replacing placeholders until the rendered content stops changing.
+If you are comfortable writing HTML already, the mental model is simple:
 
-## Why It Feels Different
+- `{{header}}` works like an include
+- Markdown pages become HTML
+- normal files like CSS and images are copied through
+- page URLs come out clean by default
+- the rebuild is fast enough that you usually do not have to think about it
 
-htmlRocket is simpler than most static-site generators on purpose.
+## Why People Like It
 
-- It does not try to be a CMS.
-- It does not invent a deep theme system.
-- It does not hide the output path rules.
-- It does not do partial rebuild bookkeeping just to shave a few milliseconds.
+htmlRocket stays attractive because it removes a lot of common static-site
+friction:
 
-That simplicity is a big part of why it stays fast and predictable.
+- no framework-shaped template language to learn
+- no content pipeline maze
+- no mystery around where files come from or where they go
+- no need to wait around for a complicated local build
 
-## Core Concepts
+It is deliberately small, direct, and fast.
 
-### Clean URLs
+## What You Actually Do
 
-By default, page outputs become directory-style URLs:
+### Write Page Shells
+
+Pages usually look like this:
+
+```html
+---
+title: Home
+description: Welcome to my site.
+---
+{ {site.doc-begin} }
+{ {page.home} }
+{ {site.doc-end} }
+```
+
+The example uses spaced braces so the docs site does not render the placeholders
+while showing them.
+
+### Reuse Parts
+
+Parts are just reusable snippets of HTML or Markdown. If you have
+`parts/site/header.html`, you can include it with
+`{ {site.header} }` in the same shorthand style shown above.
+
+### Get Clean URLs
+
+By default, htmlRocket rewrites page-style outputs into directory-style URLs:
 
 ```text
 src/getting-started.md -> final/getting-started/index.html
@@ -32,24 +60,29 @@ src/about.html         -> final/about/index.html
 src/blog/README.md     -> final/blog/index.html
 ```
 
-That means links should usually look like `/getting-started/`.
+So links usually look like `/getting-started/`, not
+`/getting-started.html`.
 
-### Fixed-Point Parts
+## Under The Hood, Without The Scary Version
 
-Parts are not expanded through runaway call-stack recursion. htmlRocket keeps
-rewriting the current page content in memory until nothing changes anymore.
+htmlRocket loads parts into memory, converts Markdown where needed, and keeps
+replacing placeholders until the rendered page stops changing.
 
-That means:
+That sounds more exotic than it feels in practice. For an HTML author, the
+important result is just:
 
-- parts can include other parts arbitrarily deeply
-- circular references still settle because the system works over a finite set
-  of already-loaded strings
-- the important property is convergence, not stack depth
+- parts can contain other parts
+- deep composition still works
+- rebuilds stay fast
+
+You only need the deeper internals if you want them.
 
 ## Start Here
 
 - Read [Getting Started]({{base_url}}getting-started/) for the directory layout
   and first build.
+- Read [Install]({{base_url}}install/) for `go build`, `go install`, and the
+  hosted Linux binary.
 - Read [Example Site]({{base_url}}example-site/) for a concrete project shape.
 - Read [Parts And Layouts]({{base_url}}parts-and-layouts/) for composition.
 - Read [Deployment]({{base_url}}deployment/) for post-build automation ideas.
