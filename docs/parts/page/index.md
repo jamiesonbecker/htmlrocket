@@ -15,6 +15,7 @@ or want to learn by building something real.
   <div class="path-card path-card-pro">
     <h3>Start Here If You Already Know HTML</h3>
     <p>Jump straight to project structure, deployment, and production-minded usage without the kid-gloves walkthrough.</p>
+    <a href="{{base_url}}why-pros/">Why Pros Use htmlRocket →</a><br>
     <a href="{{base_url}}deployment/">Go to Deployment →</a><br>
     <a href="{{base_url}}example-site/">See Example Site →</a><br>
     <a href="{{base_url}}configuration/">See Configuration →</a>

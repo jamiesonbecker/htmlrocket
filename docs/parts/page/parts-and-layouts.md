@@ -67,9 +67,9 @@ A page shell can be very small:
 ---
 title: About
 ---
-{{site.doc-begin}}
-{{page.about}}
-{{site.doc-end}}
+{{ site.doc-begin }}
+{{ page.about }}
+{{ site.doc-end }}
 ```
 
 Then the longer page content can live in a Markdown part such as
@@ -82,7 +82,7 @@ Part names are always based on the full path from `parts/`.
 That means:
 
 ```text
-parts/forms/signin.html -> {{forms.signin}}
+parts/forms/signin.html -> {{ forms.signin }}
 ```
 
 There is no relative lookup.

@@ -106,6 +106,7 @@ better to keep local rebuilds and publish steps separate.
 
 ## Related Pages
 
+- [Why Pros Use htmlRocket]({{base_url}}why-pros/)
 - [Example Site]({{base_url}}example-site/)
 - [Configuration]({{base_url}}configuration/)
 - [Command Line]({{base_url}}command-line/)
