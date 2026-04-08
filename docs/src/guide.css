@@ -1,15 +1,16 @@
 :root {
-    --bg: #fff8e8;
-    --bg2: #fff4d2;
-    --panel: rgba(255, 255, 255, 0.78);
-    --panel-strong: rgba(255, 255, 255, 0.9);
-    --text: #213041;
-    --muted: #5f7185;
-    --line: rgba(113, 133, 160, 0.18);
-    --accent: #ff7a59;
-    --accent-2: #5a7cff;
-    --accent-dark: #0c7f78;
-    --accent-soft: rgba(255, 122, 89, 0.12);
+    --bg: #fff7ea;
+    --bg2: #fff0d7;
+    --panel: rgba(255, 255, 255, 0.84);
+    --panel-strong: rgba(255, 255, 255, 0.94);
+    --text: #243447;
+    --muted: #637385;
+    --line: rgba(97, 118, 146, 0.15);
+    --accent: #ff7b55;
+    --accent-2: #3384ff;
+    --accent-dark: #0d7c74;
+    --accent-soft: rgba(255, 123, 85, 0.1);
+    --surface-shadow: 0 14px 34px rgba(116, 91, 42, 0.09);
 }
 
 * {
@@ -23,20 +24,20 @@ body {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     line-height: 1.65;
     color: var(--text);
-    background: linear-gradient(180deg, #fffdf7 0%, var(--bg) 100%);
+    background: linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
 }
 
 body::before {
     content: "";
     position: fixed;
-    inset: -35vmax;
+    inset: -42vmax;
     z-index: -1;
     background:
-        radial-gradient(circle at 12% 10%, rgba(255, 122, 89, 0.2) 0, transparent 24%),
-        radial-gradient(circle at 86% 14%, rgba(90, 124, 255, 0.18) 0, transparent 22%),
-        radial-gradient(circle at 60% 0%, rgba(255, 215, 96, 0.18) 0, transparent 22%),
-        linear-gradient(180deg, #fffdf7 0%, var(--bg) 100%);
-    animation: pageGlow 18s ease-in-out infinite alternate;
+        radial-gradient(circle at 10% 8%, rgba(255, 123, 85, 0.22) 0, transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(51, 132, 255, 0.14) 0, transparent 24%),
+        radial-gradient(circle at 56% -4%, rgba(255, 208, 104, 0.16) 0, transparent 22%),
+        linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
+    animation: pageGlow 24s ease-in-out infinite alternate;
     transform: translateZ(0);
 }
 
@@ -110,11 +111,10 @@ pre code {
     overflow-y: auto;
     padding: 20px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 249, 232, 0.92) 100%);
-    backdrop-filter: blur(18px) saturate(1.25);
+    border-radius: 16px;
+    background: var(--panel-strong);
     scrollbar-width: thin;
+    box-shadow: var(--surface-shadow);
 }
 
 .doc-nav h2 {
@@ -150,7 +150,8 @@ pre code {
 .doc-nav a {
     text-decoration: none;
     display: inline-block;
-    padding: 2px 0;
+    padding: 4px 0;
+    color: var(--text);
 }
 
 .doc-nav a:hover {
@@ -162,10 +163,8 @@ pre code {
     padding: 28px 30px 34px;
     border: 1px solid var(--line);
     border-radius: 18px;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 252, 245, 0.97) 100%);
-    backdrop-filter: blur(12px) saturate(1.12);
-    box-shadow: 0 18px 42px rgba(132, 96, 44, 0.1);
+    background: var(--panel-strong);
+    box-shadow: 0 18px 42px rgba(132, 96, 44, 0.08);
 }
 
 .doc-header {
@@ -236,31 +235,31 @@ pre code {
     padding: 18px 18px 16px;
     border: 1px solid var(--line);
     border-radius: 18px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,246,220,0.95) 100%);
-    box-shadow: 0 14px 34px rgba(132, 96, 44, 0.12);
-    transform: rotate(-1deg);
+    background: var(--panel-strong);
+    box-shadow: var(--surface-shadow);
     transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .hero-card:nth-child(2) {
-    transform: rotate(1deg) translateY(8px);
+    transform: none;
 }
 
 .hero-card:nth-child(3) {
-    transform: rotate(-2deg);
+    transform: none;
 }
 
 .hero-card-primary {
-    background: linear-gradient(135deg, rgba(255,122,89,0.16) 0%, rgba(255,255,255,0.98) 100%);
+    background: linear-gradient(180deg, rgba(255, 243, 232, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border-color: rgba(255, 123, 85, 0.22);
 }
 
 .hero-card:hover {
-    transform: translateY(-4px) rotate(0deg);
-    box-shadow: 0 18px 40px rgba(132, 96, 44, 0.16);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(132, 96, 44, 0.12);
 }
 
 .hero-card-action {
-    background: linear-gradient(135deg, rgba(90,124,255,0.16) 0%, rgba(255,255,255,0.98) 100%);
+    background: linear-gradient(180deg, rgba(238, 246, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
     border-width: 2px;
 }
 
@@ -314,7 +313,7 @@ pre code {
 }
 
 .cta-button-secondary {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.96);
     color: var(--accent-dark);
 }
 
@@ -329,7 +328,7 @@ pre code {
     padding: 14px 16px;
     border-radius: 16px;
     border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(245,249,255,0.92) 100%);
+    background: var(--panel);
 }
 
 .comparison-item strong {
@@ -351,7 +350,7 @@ pre code {
     padding: 16px 18px;
     border: 2px dashed rgba(90, 124, 255, 0.35);
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.76);
+    background: rgba(255, 255, 255, 0.88);
 }
 
 .kid-label {
@@ -373,12 +372,18 @@ pre code {
     margin: 1.4rem 0 2rem;
 }
 
-.step-card {
+.step-card,
+.cheer-card,
+.journey-step,
+.build-step,
+.path-card,
+.pro-card,
+.rainbow-card {
     padding: 16px 16px 14px;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(241,248,255,0.9) 100%);
-    box-shadow: 0 10px 26px rgba(90, 124, 255, 0.08);
+    border-radius: 18px;
+    background: var(--panel-strong);
+    box-shadow: var(--surface-shadow);
 }
 
 .step-card strong {
@@ -401,7 +406,7 @@ pre code {
     padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.86);
 }
 
 .path-row code {
@@ -421,13 +426,6 @@ pre code {
     margin: 1.2rem 0 1.8rem;
 }
 
-.cheer-card {
-    padding: 16px;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,244,220,0.92) 100%);
-}
-
 .cheer-card strong {
     color: var(--accent-dark);
 }
@@ -445,10 +443,8 @@ pre code {
     padding: 18px 20px;
     border-radius: 18px;
     border: 1px solid rgba(255, 122, 89, 0.22);
-    background:
-        radial-gradient(circle at top right, rgba(255, 207, 97, 0.34), transparent 34%),
-        linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(255,245,221,0.98) 100%);
-    box-shadow: 0 16px 34px rgba(132, 96, 44, 0.1);
+    background: linear-gradient(135deg, rgba(255, 246, 230, 0.98) 0%, rgba(255, 253, 247, 0.98) 100%);
+    box-shadow: var(--surface-shadow);
 }
 
 .journey-banner strong {
@@ -464,10 +460,6 @@ pre code {
 
 .journey-step {
     position: relative;
-    padding: 16px 16px 14px;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(239,248,255,0.92) 100%);
     overflow: hidden;
 }
 
@@ -491,7 +483,7 @@ pre code {
     margin: 1.3rem 0 1.8rem;
     padding: 16px 18px;
     border-radius: 16px;
-    background: linear-gradient(90deg, rgba(255,122,89,0.14) 0%, rgba(90,124,255,0.14) 100%);
+    background: linear-gradient(90deg, rgba(255,122,89,0.12) 0%, rgba(51,132,255,0.1) 100%);
     border: 1px solid rgba(255, 122, 89, 0.16);
 }
 
@@ -507,28 +499,20 @@ pre code {
     margin: 1.2rem 0 1.8rem;
 }
 
-.rainbow-card {
-    padding: 16px 16px 14px;
-    border-radius: 18px;
-    color: #17324a;
-    border: 1px solid rgba(32, 61, 94, 0.08);
-    box-shadow: 0 14px 30px rgba(107, 84, 41, 0.1);
-}
-
 .rainbow-card:nth-child(1) {
-    background: linear-gradient(135deg, rgba(255, 219, 145, 0.95) 0%, rgba(255, 241, 204, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(255, 248, 226, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card:nth-child(2) {
-    background: linear-gradient(135deg, rgba(255, 178, 148, 0.94) 0%, rgba(255, 234, 224, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(255, 241, 232, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card:nth-child(3) {
-    background: linear-gradient(135deg, rgba(175, 223, 255, 0.94) 0%, rgba(234, 246, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(236, 245, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card:nth-child(4) {
-    background: linear-gradient(135deg, rgba(197, 241, 212, 0.94) 0%, rgba(239, 255, 244, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(238, 250, 242, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card strong {
@@ -541,8 +525,8 @@ pre code {
     border-radius: 22px;
     overflow: hidden;
     border: 1px solid rgba(67, 91, 123, 0.14);
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 26px 50px rgba(110, 83, 41, 0.14);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 24px 48px rgba(110, 83, 41, 0.12);
 }
 
 .browser-demo-bar {
@@ -575,8 +559,8 @@ pre code {
 .browser-demo-body {
     padding: 24px;
     background:
-        radial-gradient(circle at top right, rgba(95, 154, 255, 0.12), transparent 24%),
-        linear-gradient(180deg, #fffdf8 0%, #fff5de 100%);
+        radial-gradient(circle at top right, rgba(95, 154, 255, 0.1), transparent 24%),
+        linear-gradient(180deg, #fffdf8 0%, #fff7e9 100%);
 }
 
 .browser-demo-page {
@@ -645,13 +629,6 @@ pre code {
     margin: 1.3rem 0 1.9rem;
 }
 
-.build-step {
-    padding: 16px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(247,250,255,0.92) 100%);
-}
-
 .build-step strong {
     display: block;
     margin-bottom: 8px;
@@ -668,9 +645,6 @@ pre code {
 .path-card {
     padding: 18px;
     border-radius: 20px;
-    border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,248,232,0.94) 100%);
-    box-shadow: 0 16px 34px rgba(132, 96, 44, 0.12);
 }
 
 .path-card h3 {
@@ -687,11 +661,13 @@ pre code {
 }
 
 .path-card-beginner {
-    background: linear-gradient(135deg, rgba(255, 225, 162, 0.96) 0%, rgba(255,255,255,0.98) 100%);
+    background: linear-gradient(180deg, rgba(255, 247, 220, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border-color: rgba(255, 183, 82, 0.22);
 }
 
 .path-card-pro {
-    background: linear-gradient(135deg, rgba(193, 226, 255, 0.96) 0%, rgba(255,255,255,0.98) 100%);
+    background: linear-gradient(180deg, rgba(236, 244, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border-color: rgba(51, 132, 255, 0.18);
 }
 
 .pro-grid {
@@ -699,14 +675,6 @@ pre code {
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 14px;
     margin: 1.3rem 0 1.9rem;
-}
-
-.pro-card {
-    padding: 16px;
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(239,246,255,0.94) 100%);
-    box-shadow: 0 14px 30px rgba(67, 91, 123, 0.1);
 }
 
 .pro-card strong {
