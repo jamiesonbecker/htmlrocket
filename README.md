@@ -56,6 +56,10 @@ htmlRocket will also create `.gitignore` and `README.md` files if they do not ex
 
 htmlRocket will not overwrite existing files, except in the final/ directory, which is always overwritten.
 
+In a normal site repository, you will usually want `final/` in `.gitignore`.
+It is generated output, not source. htmlRocket will create a starter
+`.gitignore` with `final/` ignored if one does not already exist.
+
 By default, htmlRocket also rewrites page-style outputs into directory-style
 URLs. For example:
 
