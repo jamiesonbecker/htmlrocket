@@ -5,6 +5,25 @@ htmlRocket uses four folders. That is the whole project shape.
   what each folder is for and what htmlRocket builds for you.
 </div>
 
+<div class="rainbow-band">
+  <div class="rainbow-card">
+    <strong>`src/`</strong>
+    The pages and files you make.
+  </div>
+  <div class="rainbow-card">
+    <strong>`parts/`</strong>
+    Reusable pieces like headers and footers.
+  </div>
+  <div class="rainbow-card">
+    <strong>`final/`</strong>
+    The finished site htmlRocket builds for you.
+  </div>
+  <div class="rainbow-card">
+    <strong>`htmlrocket/`</strong>
+    Config and helper files.
+  </div>
+</div>
+
 - `src/` is where your pages live
 - `parts/` is where reusable pieces live
 - `final/` is the built website
@@ -80,6 +99,12 @@ htmlrocket
 ```
 
 That rebuilds the site and watches for changes.
+
+If you want one quick build without watching:
+
+```sh
+htmlrocket --once
+```
 
 ## Linking To Other Pages
 

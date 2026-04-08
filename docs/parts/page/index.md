@@ -6,6 +6,25 @@ or want to learn by building something real.
   <a href="{{base_url}}starter-site/">Starter Site</a> and copy the files.
 </div>
 
+<div class="rainbow-band">
+  <div class="rainbow-card">
+    <strong>1. Install</strong>
+    Get the <code>htmlrocket</code> command working.
+  </div>
+  <div class="rainbow-card">
+    <strong>2. Copy</strong>
+    Use the starter page and starter CSS.
+  </div>
+  <div class="rainbow-card">
+    <strong>3. Change</strong>
+    Put in your own words, colors, and art.
+  </div>
+  <div class="rainbow-card">
+    <strong>4. Share</strong>
+    Open the built page and show somebody.
+  </div>
+</div>
+
 <div class="hero-burst">
   <div class="hero-card hero-card-primary">
     <strong>Write a page.</strong><br>
@@ -78,6 +97,13 @@ You do not need to learn a giant framework first.
     Add more pages when you feel ready.
   </div>
 </div>
+
+## Your First 15 Minutes
+
+1. Open [Install]({{base_url}}install/) and get the command working.
+2. Open [Starter Site]({{base_url}}starter-site/) and copy the example files.
+3. Change the title, the list, and the artwork names.
+4. Run `htmlrocket --setup` and refresh the browser.
 
 ## First Page Example
 

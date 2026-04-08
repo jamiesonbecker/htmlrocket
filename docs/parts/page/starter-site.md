@@ -14,6 +14,21 @@ The goal is simple:
   <a href="{{base_url}}getting-started/">learn the folders</a>
 </div>
 
+<div class="rainbow-band">
+  <div class="rainbow-card">
+    <strong>Easy win</strong>
+    You can copy these files first and understand every detail later.
+  </div>
+  <div class="rainbow-card">
+    <strong>Looks nice fast</strong>
+    The CSS is cheerful but still clean enough for a real personal site.
+  </div>
+  <div class="rainbow-card">
+    <strong>Good for art</strong>
+    The gallery cards keep images responsive and tidy.
+  </div>
+</div>
+
 ## The Idea
 
 <div class="kid-diagram">
@@ -293,3 +308,10 @@ Then open `http://127.0.0.1:8000/`.
   <a href="{{base_url}}getting-started/">Getting Started</a>
   to learn what each folder does.
 </div>
+
+## Tiny First Edits
+
+- change `My Art Club` to your site name
+- change the favorite-things list
+- change the image filenames to match your own pictures
+- add a new card with a story or a link page
