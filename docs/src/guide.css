@@ -1,16 +1,16 @@
 :root {
-    --bg: #fff7ea;
-    --bg2: #fff0d7;
+    --bg: #f5f7fb;
+    --bg2: #edf1f7;
     --panel: rgba(255, 255, 255, 0.84);
-    --panel-strong: rgba(255, 255, 255, 0.94);
-    --text: #243447;
-    --muted: #637385;
-    --line: rgba(97, 118, 146, 0.15);
-    --accent: #ff7b55;
-    --accent-2: #3384ff;
-    --accent-dark: #0d7c74;
-    --accent-soft: rgba(255, 123, 85, 0.1);
-    --surface-shadow: 0 14px 34px rgba(116, 91, 42, 0.09);
+    --panel-strong: rgba(255, 255, 255, 0.97);
+    --text: #162032;
+    --muted: #5d697c;
+    --line: rgba(61, 78, 102, 0.14);
+    --accent: #f0502f;
+    --accent-2: #1f6fff;
+    --accent-dark: #1b2e4b;
+    --accent-soft: rgba(240, 80, 47, 0.08);
+    --surface-shadow: 0 18px 40px rgba(21, 34, 56, 0.06);
 }
 
 * {
@@ -24,30 +24,29 @@ body {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     line-height: 1.65;
     color: var(--text);
-    background: linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
+    background: linear-gradient(180deg, #fafcff 0%, var(--bg) 100%);
 }
 
 body::before {
     content: "";
     position: fixed;
-    inset: -42vmax;
+    inset: -48vmax;
     z-index: -1;
     background:
-        radial-gradient(circle at 10% 8%, rgba(255, 123, 85, 0.22) 0, transparent 26%),
-        radial-gradient(circle at 88% 12%, rgba(51, 132, 255, 0.14) 0, transparent 24%),
-        radial-gradient(circle at 56% -4%, rgba(255, 208, 104, 0.16) 0, transparent 22%),
-        linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
-    animation: pageGlow 24s ease-in-out infinite alternate;
+        radial-gradient(circle at 8% 8%, rgba(31, 111, 255, 0.06) 0, transparent 24%),
+        radial-gradient(circle at 88% 10%, rgba(240, 80, 47, 0.05) 0, transparent 20%),
+        linear-gradient(180deg, #fafcff 0%, var(--bg) 100%);
+    animation: pageGlow 36s ease-in-out infinite alternate;
     transform: translateZ(0);
 }
 
 a {
-    color: var(--accent-dark);
+    color: var(--accent-2);
     text-underline-offset: 0.16em;
 }
 
 code {
-    background: rgba(90, 124, 255, 0.09);
+    background: rgba(31, 111, 255, 0.08);
     padding: 0.12em 0.35em;
     border-radius: 4px;
     font-family: "JetBrains Mono", monospace;
@@ -58,8 +57,7 @@ pre {
     padding: 16px 18px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background:
-        linear-gradient(180deg, rgba(47, 55, 92, 0.98) 0%, rgba(31, 39, 70, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(28, 38, 58, 0.99) 0%, rgba(18, 26, 43, 0.99) 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -91,7 +89,7 @@ pre code {
 
 .site-link {
     text-decoration: none;
-    color: var(--accent-dark);
+    color: var(--accent-2);
     font-weight: 600;
 }
 
@@ -111,7 +109,7 @@ pre code {
     overflow-y: auto;
     padding: 20px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 14px;
     background: var(--panel-strong);
     scrollbar-width: thin;
     box-shadow: var(--surface-shadow);
@@ -133,7 +131,7 @@ pre code {
     font-size: 0.78rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--muted);
     font-weight: 700;
 }
 
@@ -155,16 +153,16 @@ pre code {
 }
 
 .doc-nav a:hover {
-    color: var(--accent);
+    color: var(--accent-2);
 }
 
 .doc-content {
     min-width: 0;
     padding: 28px 30px 34px;
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 14px;
     background: var(--panel-strong);
-    box-shadow: 0 18px 42px rgba(132, 96, 44, 0.08);
+    box-shadow: var(--surface-shadow);
 }
 
 .doc-header {
@@ -178,7 +176,7 @@ pre code {
     font-size: 0.82rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--muted);
 }
 
 .doc-header h1 {
@@ -204,7 +202,7 @@ pre code {
 .doc-content h2 {
     margin-top: 2.1em;
     padding-top: 0.25em;
-    border-top: 1px solid rgba(215, 201, 178, 0.7);
+    border-top: 1px solid rgba(61, 78, 102, 0.12);
 }
 
 .doc-content ul,
@@ -221,7 +219,7 @@ pre code {
     padding: 0.9rem 1rem 0.9rem 1.1rem;
     border-left: 5px solid var(--accent);
     border-radius: 0 12px 12px 0;
-    background: linear-gradient(90deg, var(--accent-soft) 0%, rgba(122, 225, 195, 0.04) 100%);
+    background: linear-gradient(90deg, var(--accent-soft) 0%, rgba(31, 111, 255, 0.03) 100%);
 }
 
 .hero-burst {
@@ -249,17 +247,17 @@ pre code {
 }
 
 .hero-card-primary {
-    background: linear-gradient(180deg, rgba(255, 243, 232, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
-    border-color: rgba(255, 123, 85, 0.22);
+    background: linear-gradient(180deg, rgba(255, 247, 244, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border-color: rgba(240, 80, 47, 0.18);
 }
 
 .hero-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 40px rgba(132, 96, 44, 0.12);
+    box-shadow: 0 22px 44px rgba(21, 34, 56, 0.08);
 }
 
 .hero-card-action {
-    background: linear-gradient(180deg, rgba(238, 246, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(242, 247, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
     border-width: 2px;
 }
 
@@ -308,13 +306,13 @@ pre code {
 }
 
 .cta-button-primary {
-    background: linear-gradient(135deg, rgba(255, 122, 89, 0.96) 0%, rgba(255, 171, 116, 0.96) 100%);
-    color: #fff8f2;
+    background: linear-gradient(135deg, rgba(240, 80, 47, 0.98) 0%, rgba(255, 105, 62, 0.98) 100%);
+    color: #fff;
 }
 
 .cta-button-secondary {
     background: rgba(255, 255, 255, 0.96);
-    color: var(--accent-dark);
+    color: var(--text);
 }
 
 .comparison-strip {
@@ -334,7 +332,7 @@ pre code {
 .comparison-item strong {
     display: block;
     margin-bottom: 6px;
-    color: var(--accent-dark);
+    color: var(--text);
 }
 
 .kid-diagram {
@@ -348,7 +346,7 @@ pre code {
 .kid-box {
     min-width: 180px;
     padding: 16px 18px;
-    border: 2px dashed rgba(90, 124, 255, 0.35);
+    border: 2px dashed rgba(31, 111, 255, 0.28);
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.88);
 }
@@ -389,7 +387,7 @@ pre code {
 .step-card strong {
     display: block;
     margin-bottom: 6px;
-    color: var(--accent-2);
+    color: var(--text);
 }
 
 .path-example {
@@ -427,28 +425,28 @@ pre code {
 }
 
 .cheer-card strong {
-    color: var(--accent-dark);
+    color: var(--text);
 }
 
 .friendly-note {
     margin: 1.2rem 0;
     padding: 14px 16px;
     border-radius: 14px;
-    background: linear-gradient(90deg, rgba(90, 124, 255, 0.08) 0%, rgba(255, 122, 89, 0.08) 100%);
-    border: 1px solid rgba(90, 124, 255, 0.14);
+    background: linear-gradient(90deg, rgba(31, 111, 255, 0.06) 0%, rgba(240, 80, 47, 0.06) 100%);
+    border: 1px solid rgba(61, 78, 102, 0.12);
 }
 
 .journey-banner {
     margin: 1.2rem 0 1.8rem;
     padding: 18px 20px;
     border-radius: 18px;
-    border: 1px solid rgba(255, 122, 89, 0.22);
-    background: linear-gradient(135deg, rgba(255, 246, 230, 0.98) 0%, rgba(255, 253, 247, 0.98) 100%);
+    border: 1px solid rgba(61, 78, 102, 0.12);
+    background: linear-gradient(135deg, rgba(244, 247, 253, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
     box-shadow: var(--surface-shadow);
 }
 
 .journey-banner strong {
-    color: var(--accent);
+    color: var(--text);
 }
 
 .journey-path {
@@ -470,21 +468,21 @@ pre code {
     width: 88px;
     height: 88px;
     border-radius: 999px;
-    background: rgba(255, 122, 89, 0.09);
+    background: rgba(31, 111, 255, 0.06);
 }
 
 .journey-step strong {
     display: block;
     margin-bottom: 6px;
-    color: var(--accent-2);
+    color: var(--text);
 }
 
 .cta-ribbon {
     margin: 1.3rem 0 1.8rem;
     padding: 16px 18px;
     border-radius: 16px;
-    background: linear-gradient(90deg, rgba(255,122,89,0.12) 0%, rgba(51,132,255,0.1) 100%);
-    border: 1px solid rgba(255, 122, 89, 0.16);
+    background: linear-gradient(90deg, rgba(240,80,47,0.08) 0%, rgba(31,111,255,0.08) 100%);
+    border: 1px solid rgba(61, 78, 102, 0.12);
 }
 
 .cta-ribbon a {
@@ -500,19 +498,19 @@ pre code {
 }
 
 .rainbow-card:nth-child(1) {
-    background: linear-gradient(180deg, rgba(255, 248, 226, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(255, 246, 244, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card:nth-child(2) {
-    background: linear-gradient(180deg, rgba(255, 241, 232, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(244, 248, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card:nth-child(3) {
-    background: linear-gradient(180deg, rgba(236, 245, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(246, 247, 251, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card:nth-child(4) {
-    background: linear-gradient(180deg, rgba(238, 250, 242, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(247, 249, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
 }
 
 .rainbow-card strong {
@@ -534,7 +532,7 @@ pre code {
     align-items: center;
     gap: 8px;
     padding: 12px 14px;
-    background: linear-gradient(180deg, rgba(246, 241, 230, 0.98) 0%, rgba(239, 232, 216, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(245, 247, 252, 0.98) 0%, rgba(236, 240, 247, 0.98) 100%);
     border-bottom: 1px solid rgba(67, 91, 123, 0.1);
 }
 
@@ -542,8 +540,8 @@ pre code {
     width: 11px;
     height: 11px;
     border-radius: 999px;
-    background: #ff8c6f;
-    box-shadow: 18px 0 0 #ffd36b, 36px 0 0 #72d7aa;
+    background: #f0502f;
+    box-shadow: 18px 0 0 #ffb343, 36px 0 0 #1f6fff;
     margin-right: 36px;
 }
 
@@ -576,7 +574,7 @@ pre code {
     display: inline-block;
     padding: 6px 10px;
     border-radius: 999px;
-    background: rgba(255, 122, 89, 0.12);
+    background: rgba(240, 80, 47, 0.1);
     color: var(--accent);
     font-size: 0.78rem;
     font-weight: 700;
@@ -632,7 +630,7 @@ pre code {
 .build-step strong {
     display: block;
     margin-bottom: 8px;
-    color: var(--accent-2);
+    color: var(--text);
 }
 
 .path-split {
@@ -661,13 +659,13 @@ pre code {
 }
 
 .path-card-beginner {
-    background: linear-gradient(180deg, rgba(255, 247, 220, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
-    border-color: rgba(255, 183, 82, 0.22);
+    background: linear-gradient(180deg, rgba(255, 247, 244, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border-color: rgba(240, 80, 47, 0.16);
 }
 
 .path-card-pro {
-    background: linear-gradient(180deg, rgba(236, 244, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
-    border-color: rgba(51, 132, 255, 0.18);
+    background: linear-gradient(180deg, rgba(243, 247, 255, 0.98) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border-color: rgba(31, 111, 255, 0.14);
 }
 
 .pro-grid {
@@ -685,10 +683,10 @@ pre code {
 
 @keyframes pageGlow {
     from {
-        background-position: 0 0, 0 0, 0 0, 0 0;
+        background-position: 0 0, 0 0, 0 0;
     }
     to {
-        background-position: 20px -10px, -30px 12px, 12px 18px, 0 0;
+        background-position: 20px -10px, -30px 12px, 0 0;
     }
 }
 
