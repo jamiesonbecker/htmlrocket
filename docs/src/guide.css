@@ -625,6 +625,27 @@ pre code {
     background: linear-gradient(135deg, rgba(193, 226, 255, 0.96) 0%, rgba(255,255,255,0.98) 100%);
 }
 
+.pro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 1.3rem 0 1.9rem;
+}
+
+.pro-card {
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(239,246,255,0.94) 100%);
+    box-shadow: 0 14px 30px rgba(67, 91, 123, 0.1);
+}
+
+.pro-card strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent-dark);
+}
+
 @keyframes pageGlow {
     from {
         background-position: 0 0, 0 0, 0 0, 0 0;

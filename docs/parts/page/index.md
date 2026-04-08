@@ -14,9 +14,27 @@ or want to learn by building something real.
   </div>
   <div class="path-card path-card-pro">
     <h3>Start Here If You Already Know HTML</h3>
-    <p>Jump to the project shape, parts, config, and deployment path without the beginner walkthrough.</p>
+    <p>Jump straight to project structure, deployment, and production-minded usage without the kid-gloves walkthrough.</p>
     <a href="{{base_url}}deployment/">Go to Deployment →</a><br>
-    <a href="{{base_url}}example-site/">See Example Site →</a>
+    <a href="{{base_url}}example-site/">See Example Site →</a><br>
+    <a href="{{base_url}}configuration/">See Configuration →</a>
+  </div>
+</div>
+
+## Two Ways To Use htmlRocket
+
+<div class="pro-grid">
+  <div class="pro-card">
+    <strong>Beginner path</strong>
+    Copy the starter site, change the words and pictures, and learn HTML by building.
+  </div>
+  <div class="pro-card">
+    <strong>Professional path</strong>
+    Use route shells, reusable parts, config, and a boring deployment step for a real static site workflow.
+  </div>
+  <div class="pro-card">
+    <strong>Same tool, different depth</strong>
+    The beginner path is not a toy mode. It is the same generator, just explained more gently.
   </div>
 </div>
 
