@@ -1,5 +1,10 @@
 htmlRocket uses four folders. That is the whole project shape.
 
+<div class="journey-banner">
+  <strong>Already copied the beginner files?</strong> Good. This page explains
+  what each folder is for and what htmlRocket builds for you.
+</div>
+
 - `src/` is where your pages live
 - `parts/` is where reusable pieces live
 - `final/` is the built website
@@ -29,6 +34,12 @@ htmlrocket --setup
 ```
 
 That creates the folders if they do not exist and starts watching for changes.
+
+If you only want one build and then want the program to stop, use:
+
+```sh
+htmlrocket --setup --once
+```
 
 ## Your First Page
 
@@ -113,4 +124,9 @@ htmlRocket copies them into `final/`.
     <strong>Good first parts</strong><br>
     Try <code>parts/header.html</code> and <code>parts/footer.html</code>.
   </div>
+</div>
+
+<div class="cta-ribbon">
+  Want a full beginner example instead of a blank page?
+  <a href="{{base_url}}starter-site/">Open Starter Site</a>.
 </div>

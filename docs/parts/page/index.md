@@ -1,6 +1,11 @@
 htmlRocket is a simple way to make a website if you already know a little HTML
 or want to learn by building something real.
 
+<div class="journey-banner">
+  <strong>Best first click:</strong> if you want the easiest path, open
+  <a href="{{base_url}}starter-site/">Starter Site</a> and copy the files.
+</div>
+
 <div class="hero-burst">
   <div class="hero-card hero-card-primary">
     <strong>Write a page.</strong><br>
@@ -13,6 +18,11 @@ or want to learn by building something real.
   <div class="hero-card">
     <strong>See the result fast.</strong><br>
     htmlRocket builds the website into <code>final/</code>.
+  </div>
+  <div class="hero-card hero-card-action">
+    <strong>Want the easiest start?</strong><br>
+    Use the colorful starter kit with copy-paste files.<br>
+    <a href="{{base_url}}starter-site/">Go to Starter Site →</a>
   </div>
 </div>
 
@@ -49,6 +59,25 @@ You do not need to learn a giant framework first.
 1. Install htmlRocket.
 2. Run `htmlrocket --setup` in an empty folder.
 3. Put a page in `src/` and open the built site.
+
+<div class="journey-path">
+  <div class="journey-step">
+    <strong>First</strong>
+    Install htmlRocket so the command works.
+  </div>
+  <div class="journey-step">
+    <strong>Next</strong>
+    Copy the starter page and starter CSS.
+  </div>
+  <div class="journey-step">
+    <strong>Then</strong>
+    Change the words, colors, and pictures to make it yours.
+  </div>
+  <div class="journey-step">
+    <strong>After that</strong>
+    Add more pages when you feel ready.
+  </div>
+</div>
 
 ## First Page Example
 
@@ -103,6 +132,11 @@ Start with:
 If you want a super-simple HTML page first, read [HTML Basics]({{base_url}}html-basics/).
 
 ## Next Steps
+
+<div class="cta-ribbon">
+  If you only click one page after this one, click
+  <a href="{{base_url}}starter-site/">Starter Site</a>.
+</div>
 
 - Read [Getting Started]({{base_url}}getting-started/) for the directory layout
   in a little more detail.

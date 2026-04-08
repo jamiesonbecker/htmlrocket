@@ -7,6 +7,13 @@ The goal is simple:
 - nice enough to show your family
 - good for artwork, photos, and little projects
 
+<div class="journey-banner">
+  <strong>Good beginner order:</strong>
+  <a href="{{base_url}}install/">Install</a> →
+  <a href="{{base_url}}starter-site/">copy these files</a> →
+  <a href="{{base_url}}getting-started/">learn the folders</a>
+</div>
+
 ## The Idea
 
 <div class="kid-diagram">
@@ -27,6 +34,21 @@ The goal is simple:
 </div>
 
 ## Step 1: Make These Files
+
+<div class="step-strip">
+  <div class="step-card">
+    <strong>Page</strong>
+    Put your main page in <code>src/index.html</code>.
+  </div>
+  <div class="step-card">
+    <strong>Style</strong>
+    Put the cheerful CSS in <code>src/style.css</code>.
+  </div>
+  <div class="step-card">
+    <strong>Pieces</strong>
+    Put header and footer parts in <code>parts/</code>.
+  </div>
+</div>
 
 ```text
 src/index.html
@@ -265,3 +287,9 @@ python3 -m http.server 8000
 ```
 
 Then open `http://127.0.0.1:8000/`.
+
+<div class="cta-ribbon">
+  When you are done copying these files, go to
+  <a href="{{base_url}}getting-started/">Getting Started</a>
+  to learn what each folder does.
+</div>

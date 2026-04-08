@@ -1,5 +1,11 @@
 There are three easy ways to install htmlRocket.
 
+<div class="journey-banner">
+  <strong>New here?</strong> Install htmlRocket, then go straight to
+  <a href="{{base_url}}starter-site/">Starter Site</a>
+  for copy-paste beginner files.
+</div>
+
 <div class="step-strip">
   <div class="step-card">
     <strong>Fastest</strong>
@@ -75,3 +81,8 @@ somewhere that already is in your `PATH`.
 
 > `/usr/local/bin` is the normal place for local tools. Avoid `/usr/bin` unless
 > you have a specific reason.
+
+<div class="cta-ribbon">
+  Installed and ready? Next stop:
+  <a href="{{base_url}}starter-site/">Starter Site</a>.
+</div>
