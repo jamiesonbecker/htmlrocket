@@ -219,6 +219,7 @@ pre code {
     background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,246,220,0.95) 100%);
     box-shadow: 0 14px 34px rgba(132, 96, 44, 0.12);
     transform: rotate(-1deg);
+    transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .hero-card:nth-child(2) {
@@ -231,6 +232,11 @@ pre code {
 
 .hero-card-primary {
     background: linear-gradient(135deg, rgba(255,122,89,0.16) 0%, rgba(255,255,255,0.98) 100%);
+}
+
+.hero-card:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow: 0 18px 40px rgba(132, 96, 44, 0.16);
 }
 
 .kid-diagram {
@@ -259,6 +265,80 @@ pre code {
     font-size: 1.8rem;
     font-weight: 800;
     color: var(--accent);
+}
+
+.step-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 1.4rem 0 2rem;
+}
+
+.step-card {
+    padding: 16px 16px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(241,248,255,0.9) 100%);
+    box-shadow: 0 10px 26px rgba(90, 124, 255, 0.08);
+}
+
+.step-card strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent-2);
+}
+
+.path-example {
+    display: grid;
+    gap: 10px;
+    margin: 1rem 0 1.6rem;
+}
+
+.path-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.path-row code {
+    display: inline-block;
+    word-break: break-word;
+}
+
+.path-row .arrow {
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.cheer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 1.2rem 0 1.8rem;
+}
+
+.cheer-card {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,244,220,0.92) 100%);
+}
+
+.cheer-card strong {
+    color: var(--accent-dark);
+}
+
+.friendly-note {
+    margin: 1.2rem 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(90, 124, 255, 0.08) 0%, rgba(255, 122, 89, 0.08) 100%);
+    border: 1px solid rgba(90, 124, 255, 0.14);
 }
 
 @keyframes pageGlow {
@@ -299,5 +379,9 @@ pre code {
 
     .doc-content {
         padding: 24px 20px 28px;
+    }
+
+    .path-row {
+        grid-template-columns: 1fr;
     }
 }

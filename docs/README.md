@@ -10,15 +10,16 @@ site into `final/`.
 
 ## Getting Started
 
-To use htmlRocket, you need to have Go installed on your system. If you don't have it already, you can download it from the official website.
+To use htmlRocket, you need Go installed.
 
-The program looks for files with the extension '.md' in the src directory, and replaces the placeholders in the files with the corresponding values from the front matter and parts. (It also converts markdown to html.)
+The basic idea is simple:
 
-The program also looks for files with the extension '.html' in the parts directory, and replaces the placeholders in the src with the corresponding component content.
+- put pages in `src/`
+- put reusable pieces in `parts/`
+- htmlRocket builds the finished site into `final/`
 
-The program runs concurrently by using goroutines and WaitGroup.
-
-The program also removes old files from the final directory if they are not in the finalFilenames slice.
+Markdown files are converted to HTML. Normal files like CSS, images, and
+downloads are copied through.
 
 To install htmlRocket, run the following command:
 
@@ -29,13 +30,13 @@ make install
 
 This will build the htmlrocket binary and move it to /usr/local/bin/. You should now be able to run htmlRocket from the command line.
 
-To generate your site, create a directory with your markdown files and run the following command:
+To create a site in an empty directory, run:
 
 ```sh
 htmlrocket --setup
 ```
 
-This will set up your directories and wait for changes to those files.
+This creates the expected folders and starts watching for changes.
 
 
 ## Contributing

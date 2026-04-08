@@ -1,33 +1,23 @@
-There are three practical ways to install htmlRocket.
+There are three easy ways to install htmlRocket.
 
-## 1. Build It Yourself
+<div class="step-strip">
+  <div class="step-card">
+    <strong>Fastest</strong>
+    Download the ready-made Linux binary.
+  </div>
+  <div class="step-card">
+    <strong>If you have Go</strong>
+    Build it yourself in one command.
+  </div>
+  <div class="step-card">
+    <strong>If you like Go tools</strong>
+    Use <code>go install</code>.
+  </div>
+</div>
 
-If you already have Go:
+## Easiest For Linux
 
-```sh
-go build
-sudo install ./htmlrocket /usr/local/bin/htmlrocket
-```
-
-## 2. Install With Go
-
-If you want Go to build and install it in one step:
-
-```sh
-go install htmlrocket
-```
-
-That is convenient if your Go environment is already set up the way you like.
-
-## 3. Download The Precompiled Linux Binary
-
-For Linux `x86_64`, the docs site hosts a prebuilt binary here:
-
-```text
-http://htmlrocket.z/downloads/htmlrocket-linux-amd64
-```
-
-One-line install:
+If you are on Linux `x86_64`, use the prebuilt binary:
 
 ```sh
 curl -fsSL http://htmlrocket.z/downloads/htmlrocket-linux-amd64 -o /tmp/htmlrocket && \
@@ -35,23 +25,53 @@ chmod +x /tmp/htmlrocket && \
 sudo install /tmp/htmlrocket /usr/local/bin/htmlrocket
 ```
 
-## PATH Note
+Then check:
 
-`/usr/local/bin` is usually already in your `PATH`, but not always.
+```sh
+htmlrocket --help
+```
 
-After installing, check:
+<div class="friendly-note">
+  If you are new to the command line, <code>/usr/local/bin</code> is the normal place for tools you install yourself.
+</div>
+
+## If You Already Have Go
+
+You can build it yourself:
+
+```sh
+go build
+sudo install ./htmlrocket /usr/local/bin/htmlrocket
+```
+
+## If You Like `go install`
+
+You can also use:
+
+```sh
+go install htmlrocket
+```
+
+That is nice if you already use Go every day.
+
+## If The Command Is Not Found
+
+Most systems already use `/usr/local/bin`, but not all of them do.
+
+Check:
 
 ```sh
 command -v htmlrocket
 ```
 
-If that prints nothing, open a new shell first. If it still is not found, your
-shell environment may not include `/usr/local/bin`.
+If nothing prints:
 
-In that case, either:
+1. open a new terminal window
+2. try again
+3. if it still fails, your `PATH` may not include `/usr/local/bin`
 
-- add `/usr/local/bin` to your `PATH`
-- or install to a directory that is already on your `PATH`
+In that case, add `/usr/local/bin` to your `PATH` or install htmlRocket
+somewhere that already is in your `PATH`.
 
-> For normal local installs, `/usr/local/bin` is the right default. Avoid
-> `/usr/bin` unless you have a specific reason.
+> `/usr/local/bin` is the normal place for local tools. Avoid `/usr/bin` unless
+> you have a specific reason.

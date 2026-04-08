@@ -1,11 +1,20 @@
-The site config lives at `htmlrocket/config.yaml`.
+The config file lives at:
 
-Example:
+```text
+htmlrocket/config.yaml
+```
+
+You do not need to change much at first.
+
+<div class="friendly-note">
+  Many sites can leave this file almost alone. The defaults are meant to be useful.
+</div>
+
+## A Small Example
 
 ```yaml
 global_front_matter:
   base_url: /
-  pretitle: My Site
 
 never_convert_index_to_subdirs: false
 post_build_command: ""
@@ -16,32 +25,65 @@ processed_extensions:
   - css
 ```
 
-## Key Settings
+## The Settings Most People Care About
+
+<div class="cheer-grid">
+  <div class="cheer-card">
+    <strong>Most common</strong><br>
+    Set <code>base_url</code> and maybe a <code>post_build_command</code>.
+  </div>
+  <div class="cheer-card">
+    <strong>Less common</strong><br>
+    Change clean URL behavior or processed file types.
+  </div>
+</div>
 
 ### `global_front_matter`
 
-Values that are available everywhere, such as `{{base_url}}`.
+These are values you can use everywhere, such as `{{base_url}}`.
 
 ### `never_convert_index_to_subdirs`
 
-Disables the clean-URL rewrite so `about.html` stays `about.html`.
+This turns off clean URLs.
+
+If it is `false`, `about.html` becomes:
+
+<div class="path-example">
+  <div class="path-row">
+    <code>src/about.html</code>
+    <span class="arrow">→</span>
+    <code>final/about/index.html</code>
+  </div>
+</div>
+
+If it is `true`, it stays:
+
+<div class="path-example">
+  <div class="path-row">
+    <code>src/about.html</code>
+    <span class="arrow">→</span>
+    <code>final/about.html</code>
+  </div>
+</div>
 
 ### `post_build_command`
 
-Runs after every build. This is useful for sync, deployment, cache invalidation,
-or other local automation.
+Run something after every build.
 
-### `max_process_file_size`
+Examples:
 
-Files larger than this are copied instead of scanned for tags. That avoids
-wasting time on large assets that are unlikely to contain placeholders.
+- copy files somewhere else
+- upload to a server
+- clear a CDN cache
 
 ### `processed_extensions`
 
-Only files with these extensions are scanned for placeholders and front matter.
-Keeping this list short helps performance.
+These are the file types htmlRocket looks inside.
 
-## Repository Hygiene
+If a file type is not listed here, htmlRocket usually just copies it through.
 
-In most projects, `final/` belongs in `.gitignore`. Keep source in `src/` and
-`parts/`, and treat `final/` as disposable build output.
+### `max_process_file_size`
+
+Very large files are copied instead of scanned for placeholders.
+
+That helps performance.

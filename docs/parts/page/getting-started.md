@@ -1,64 +1,116 @@
-htmlRocket expects a site to use these directories:
+htmlRocket uses four folders. That is the whole project shape.
 
-- `src/` for pages and assets
-- `parts/` for reusable partials
-- `final/` for generated output
-- `htmlrocket/` for config and generated metadata
+- `src/` is where your pages live
+- `parts/` is where reusable pieces live
+- `final/` is the built website
+- `htmlrocket/` is where config lives
 
-## First Run
+<div class="step-strip">
+  <div class="step-card">
+    <strong>1. Write</strong>
+    Make files in <code>src/</code>.
+  </div>
+  <div class="step-card">
+    <strong>2. Reuse</strong>
+    Put repeated pieces in <code>parts/</code>.
+  </div>
+  <div class="step-card">
+    <strong>3. Build</strong>
+    htmlRocket writes the finished site into <code>final/</code>.
+  </div>
+</div>
 
-To turn a directory into an htmlRocket site explicitly, run:
+## Your First Run
+
+In an empty folder, run:
 
 ```sh
 htmlrocket --setup
 ```
 
-That creates the expected directories if they are missing, writes a starter
-config file if needed, and then starts the watch loop.
+That creates the folders if they do not exist and starts watching for changes.
 
-> In a normal site repository, `final/` should usually be in `.gitignore`. It
-> is generated output, not source.
+## Your First Page
 
-After that, running:
+Make a file called `src/index.html`:
+
+```html
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Hello!</h1>
+  <p>This is my website.</p>
+</body>
+</html>
+```
+
+htmlRocket will build that into:
+
+```text
+final/index.html
+```
+
+<div class="friendly-note">
+  Edit in <code>src/</code>. Look at the result in <code>final/</code>.
+</div>
+
+## What `final/` Is For
+
+`final/` is built output. It is not where you normally edit your site.
+
+> In most projects, `final/` should be in `.gitignore`.
+
+## Running Again Later
+
+After setup, you can usually just run:
 
 ```sh
 htmlrocket
 ```
 
-will rebuild and watch the existing site.
+That rebuilds the site and watches for changes.
 
-## Linking Between Pages
+## Linking To Other Pages
 
-By default, htmlRocket rewrites page-style sources into directory-style output:
+htmlRocket makes clean URLs by default.
 
-```text
-src/getting-started.md -> final/getting-started/index.html
-src/about.html         -> final/about/index.html
-src/blog/README.md     -> final/blog/index.html
-```
+<div class="path-example">
+  <div class="path-row">
+    <code>src/about.html</code>
+    <span class="arrow">→</span>
+    <code>final/about/index.html</code>
+  </div>
+  <div class="path-row">
+    <code>src/getting-started.md</code>
+    <span class="arrow">→</span>
+    <code>final/getting-started/index.html</code>
+  </div>
+</div>
 
-So links should usually target the clean URL:
+So your links should usually look like this:
 
 ```html
-<a href="{{base_url}}getting-started/">Getting Started</a>
+<a href="/about/">About</a>
 ```
 
-and not:
+not like this:
 
 ```html
-<a href="{{base_url}}getting-started.html">Getting Started</a>
+<a href="/about.html">About</a>
 ```
 
-If you want flat output filenames instead, set:
+## Images, CSS, And Other Files
 
-```yaml
-never_convert_index_to_subdirs: true
-```
+Normal files like images, CSS, PDFs, and downloads can live in `src/`.
+htmlRocket copies them into `final/`.
 
-> If you forget this rule, the failure mode is usually broken internal links,
-> not a broken build.
-
-## Static Assets
-
-Files that are not processed as page content are copied through into `final/`.
-That includes things like images, downloads, and stylesheets.
+<div class="cheer-grid">
+  <div class="cheer-card">
+    <strong>Good first pages</strong><br>
+    Try <code>src/index.html</code> and <code>src/about.html</code>.
+  </div>
+  <div class="cheer-card">
+    <strong>Good first parts</strong><br>
+    Try <code>parts/header.html</code> and <code>parts/footer.html</code>.
+  </div>
+</div>

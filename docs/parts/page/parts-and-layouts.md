@@ -1,46 +1,101 @@
-Parts live under `parts/` and are available through placeholder names derived
-from their path.
+Parts are reusable pieces of your site.
 
-Examples:
+<div class="friendly-note">
+  The easiest way to think about a part is: "a chunk of HTML I want to reuse."
+</div>
+
+If you have:
 
 ```text
-parts/header.html                -> {{header}}
-parts/forms/signin.html          -> {{forms.signin}}
-parts/docs/chrome/doc-begin.html -> {{docs.chrome.doc-begin}}
+parts/header.html
 ```
 
-## How Expansion Works
+you can use it in a page with:
 
-htmlRocket loads every part into memory and then repeatedly replaces matching
-placeholders in the current page until the rendered page stops changing.
+```html
+{{header}}
+```
 
-That gives you deep composition without turning templating into a framework.
+<div class="step-strip">
+  <div class="step-card">
+    <strong>Make a part</strong>
+    Put reusable HTML in <code>parts/</code>.
+  </div>
+  <div class="step-card">
+    <strong>Use the name</strong>
+    Drop <code>{{header}}</code> into a page.
+  </div>
+  <div class="step-card">
+    <strong>Build</strong>
+    htmlRocket swaps the tag for the part content.
+  </div>
+</div>
 
-> The sweet spot is explicit composition, not clever magic.
+## More Examples
 
-## Layout Pattern
+If you have:
 
-A practical pattern is:
+```text
+parts/forms/signin.html
+```
 
-- keep route shells in `src/`
-- keep shared wrappers in `parts/site/`
-- keep long prose in Markdown parts under `parts/page/`
+you can use:
 
-For example, a page shell can look like this:
+```html
+{{forms.signin}}
+```
+
+<div class="path-example">
+  <div class="path-row">
+    <code>parts/forms/signin.html</code>
+    <span class="arrow">→</span>
+    <code>{{forms.signin}}</code>
+  </div>
+</div>
+
+## A Nice Beginner Pattern
+
+- put full pages in `src/`
+- put shared pieces in `parts/`
+- use parts for headers, footers, and repeated blocks
+
+## Example Layout Style
+
+A page shell can be very small:
 
 ```html
 ---
-title: Getting Started
-description: First steps with htmlRocket.
+title: About
 ---
 {{site.doc-begin}}
-{{page.getting-started}}
+{{page.about}}
 {{site.doc-end}}
 ```
 
-and the page prose itself can live in `parts/page/getting-started.md`.
+Then the longer page content can live in a Markdown part such as
+`parts/page/about.md`.
 
-## Absolute Part Names
+## One Important Rule
 
-Part names are always absolute from the `parts/` root. There is no relative
-lookup. That keeps replacement fast and simple.
+Part names are always based on the full path from `parts/`.
+
+That means:
+
+```text
+parts/forms/signin.html -> {{forms.signin}}
+```
+
+There is no relative lookup.
+
+> The easiest way to think about parts is “simple includes for repeated pieces.”
+
+<div class="cheer-grid">
+  <div class="cheer-card">
+    <strong>Great parts</strong><br>
+    Headers, footers, nav bars, callout boxes, and page wrappers.
+  </div>
+  <div class="cheer-card">
+    <strong>Keep names simple</strong><br>
+    Flat names are easier to remember than deep dotted paths.
+  </div>
+</div>
