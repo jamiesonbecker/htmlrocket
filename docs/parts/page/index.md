@@ -1,90 +1,114 @@
-htmlRocket is for people who want to build a static site with normal HTML,
-lightweight Markdown, and reusable partials without buying into a giant theme
-system or framework.
+htmlRocket is a simple way to make a website if you already know a little HTML
+or want to learn by building something real.
 
-You write pages in `src/`, keep reusable pieces in `parts/`, and htmlRocket
-builds the final site into `final/`.
+<div class="hero-burst">
+  <div class="hero-card hero-card-primary">
+    <strong>Write a page.</strong><br>
+    Put your HTML in <code>src/</code>.
+  </div>
+  <div class="hero-card">
+    <strong>Add reusable pieces.</strong><br>
+    Put headers and footers in <code>parts/</code>.
+  </div>
+  <div class="hero-card">
+    <strong>See the result fast.</strong><br>
+    htmlRocket builds the website into <code>final/</code>.
+  </div>
+</div>
 
-If you are comfortable writing HTML already, the mental model is simple:
+## The Big Idea
 
-- `{{header}}` works like an include
-- Markdown pages become HTML
-- normal files like CSS and images are copied through
-- page URLs come out clean by default
-- the rebuild is fast enough that you usually do not have to think about it
+You do not need to learn a giant framework first.
 
-## Why People Like It
+- Write HTML in `src/`
+- Reuse pieces from `parts/`
+- Open the finished site from `final/`
+- Edit, save, refresh, smile
 
-htmlRocket stays attractive because it removes a lot of common static-site
-friction:
+## A Tiny Map
 
-- no framework-shaped template language to learn
-- no content pipeline maze
-- no mystery around where files come from or where they go
-- no need to wait around for a complicated local build
+<div class="kid-diagram">
+  <div class="kid-box">
+    <div class="kid-label">1. You write</div>
+    <code>src/index.html</code>
+  </div>
+  <div class="kid-arrow">→</div>
+  <div class="kid-box">
+    <div class="kid-label">2. htmlRocket builds</div>
+    <code>final/index.html</code>
+  </div>
+  <div class="kid-arrow">→</div>
+  <div class="kid-box">
+    <div class="kid-label">3. Browser shows</div>
+    <code>Your website</code>
+  </div>
+</div>
 
-It is deliberately small, direct, and fast.
+## Your First Three Steps
 
-## What You Actually Do
+1. Install htmlRocket.
+2. Run `htmlrocket --setup` in an empty folder.
+3. Put a page in `src/` and open the built site.
 
-### Write Page Shells
+## First Page Example
 
-Pages usually look like this:
+This is a perfectly fine first page:
 
 ```html
----
-title: Home
-description: Welcome to my site.
----
-{ {site.doc-begin} }
-{ {page.home} }
-{ {site.doc-end} }
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My First Website</title>
+</head>
+<body>
+  <h1>Hello!</h1>
+  <p>I made a website.</p>
+</body>
+</html>
 ```
 
-The example uses spaced braces so the docs site does not render the placeholders
-while showing them.
+Save that as `src/index.html`.
 
-### Reuse Parts
+## Want A Header On Every Page?
 
-Parts are just reusable snippets of HTML or Markdown. If you have
-`parts/site/header.html`, you can include it with
-`{ {site.header} }` in the same shorthand style shown above.
+If you put this in `parts/header.html`:
 
-### Get Clean URLs
-
-By default, htmlRocket rewrites page-style outputs into directory-style URLs:
-
-```text
-src/getting-started.md -> final/getting-started/index.html
-src/about.html         -> final/about/index.html
-src/blog/README.md     -> final/blog/index.html
+```html
+<header>
+  <h1>My Amazing Website</h1>
+</header>
 ```
 
-So links usually look like `/getting-started/`, not
-`/getting-started.html`.
+then you can use it in a page like this:
 
-## Under The Hood, Without The Scary Version
+```html
+<!DOCTYPE html>
+<html>
+<body>
+  {{header}}
+  <p>Welcome to my site.</p>
+</body>
+</html>
+```
 
-htmlRocket loads parts into memory, converts Markdown where needed, and keeps
-replacing placeholders until the rendered page stops changing.
+That `{{header}}` works like a simple include.
 
-That sounds more exotic than it feels in practice. For an HTML author, the
-important result is just:
+## If You Are New To HTML
 
-- parts can contain other parts
-- deep composition still works
-- rebuilds stay fast
+Start with:
 
-You only need the deeper internals if you want them.
+- [HTML Tutorial at W3Schools](https://www.w3schools.com/html/)
+- [CSS Tutorial at W3Schools](https://www.w3schools.com/css/)
 
-## Start Here
+If you want a super-simple HTML page first, read [HTML Basics]({{base_url}}html-basics/).
+
+## Next Steps
 
 - Read [Getting Started]({{base_url}}getting-started/) for the directory layout
-  and first build.
+  in a little more detail.
 - Read [Install]({{base_url}}install/) for `go build`, `go install`, and the
   hosted Linux binary.
+- Read [HTML Basics]({{base_url}}html-basics/) if you want a beginner-friendly
+  page primer.
 - Read [Example Site]({{base_url}}example-site/) for a concrete project shape.
 - Read [Parts And Layouts]({{base_url}}parts-and-layouts/) for composition.
-- Read [Deployment]({{base_url}}deployment/) for post-build automation ideas.
-- Read [Sharp Edges]({{base_url}}sharp-edges/) for the behaviors most likely to
-  surprise you later.
