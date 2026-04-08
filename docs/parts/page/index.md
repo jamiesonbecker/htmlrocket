@@ -50,6 +50,8 @@ That means:
 
 - Read [Getting Started]({{base_url}}getting-started/) for the directory layout
   and first build.
+- Read [Example Site]({{base_url}}example-site/) for a concrete project shape.
 - Read [Parts And Layouts]({{base_url}}parts-and-layouts/) for composition.
+- Read [Deployment]({{base_url}}deployment/) for post-build automation ideas.
 - Read [Sharp Edges]({{base_url}}sharp-edges/) for the behaviors most likely to
   surprise you later.
