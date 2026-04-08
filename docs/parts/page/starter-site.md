@@ -46,6 +46,25 @@ The goal is simple:
   </div>
 </div>
 
+<div class="browser-demo">
+  <div class="browser-demo-bar">
+    <div class="browser-demo-dot"></div>
+    <div class="browser-demo-url">http://127.0.0.1:8080/</div>
+  </div>
+  <div class="browser-demo-body">
+    <div class="browser-demo-page">
+      <span class="browser-demo-chip">your first site</span>
+      <h3>My Art Club</h3>
+      <p>Welcome to my website. I can share drawings, tell stories, and keep adding new pages.</p>
+      <div class="demo-gallery">
+        <div class="demo-art demo-art-1">Rainbow Cat</div>
+        <div class="demo-art demo-art-2">Space Castle</div>
+        <div class="demo-art demo-art-3">Rock Collection</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 ## The Idea
 
 <div class="kid-diagram">
@@ -62,6 +81,23 @@ The goal is simple:
   <div class="kid-box">
     <div class="kid-label">3. Build and share</div>
     <code>final/</code>
+  </div>
+</div>
+
+## How It Comes Together
+
+<div class="build-steps">
+  <div class="build-step">
+    <strong>Step 1</strong>
+    Copy the starter page, starter CSS, header, and footer.
+  </div>
+  <div class="build-step">
+    <strong>Step 2</strong>
+    Change the title, list items, and image names to match your own site.
+  </div>
+  <div class="build-step">
+    <strong>Step 3</strong>
+    Put your own images in <code>src/art/</code> and refresh the page.
   </div>
 </div>
 

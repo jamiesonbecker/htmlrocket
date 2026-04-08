@@ -122,6 +122,25 @@ You do not need to learn a giant framework first.
   </div>
 </div>
 
+<div class="browser-demo">
+  <div class="browser-demo-bar">
+    <div class="browser-demo-dot"></div>
+    <div class="browser-demo-url">http://127.0.0.1:8080/</div>
+  </div>
+  <div class="browser-demo-body">
+    <div class="browser-demo-page">
+      <span class="browser-demo-chip">made with htmlRocket</span>
+      <h3>My Art Club</h3>
+      <p>A bright little home page with a title, a welcome message, and a few pieces of art.</p>
+      <div class="demo-gallery">
+        <div class="demo-art demo-art-1">Rainbow Cat</div>
+        <div class="demo-art demo-art-2">Space Castle</div>
+        <div class="demo-art demo-art-3">Dragon Garden</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 ## First Page Example
 
 This is a perfectly fine first page:
