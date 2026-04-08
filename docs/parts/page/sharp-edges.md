@@ -19,6 +19,9 @@ missing optimization; it is the design tradeoff.
 The code stays simpler, and the full rebuild is already fast enough that the
 incremental bookkeeping usually is not worth it.
 
+> If the full build stops feeling cheap, that is the moment to measure before
+> adding complexity.
+
 ## Part Names Are Absolute
 
 There is no relative part lookup. Use the full dotted name from the `parts/`

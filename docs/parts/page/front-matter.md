@@ -17,6 +17,8 @@ This is intentionally a simple custom parser, not general YAML support.
 It is best suited to straightforward single-line key-value pairs. That keeps
 the implementation small and the hot path fast.
 
+> Treat it as lightweight page metadata, not as a full document language.
+
 ## Replacement Order
 
 The rendering order matters:

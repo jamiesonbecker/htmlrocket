@@ -16,6 +16,8 @@ placeholders in the current page until the rendered page stops changing.
 
 That gives you deep composition without turning templating into a framework.
 
+> The sweet spot is explicit composition, not clever magic.
+
 ## Layout Pattern
 
 A practical pattern is:
