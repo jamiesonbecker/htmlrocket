@@ -1,21 +1,29 @@
-htmlRocket is a fast static-site generator for people who want plain files, reusable parts, and simple deploys.
+<div class="landing-hero">
+  <h2>Static sites without the giant toolchain.</h2>
+  <p>htmlRocket lets you write normal HTML, reuse parts, build fast, and ship a boring static artifact. It is simple enough for kids to start with and solid enough for pros who want less machinery.</p>
+  <div class="cta-row">
+    <a class="cta-button cta-button-primary" href="{{base_url}}your-first-website/">Start Your First Website</a>
+    <a class="cta-button cta-button-secondary" href="{{base_url}}why-pros/">Why Pros Use htmlRocket</a>
+    <a class="cta-button cta-button-secondary" href="{{base_url}}for-agents/">For Agents</a>
+  </div>
+</div>
 
 <div class="journey-banner">
   <strong>Three entry points:</strong> start with the beginner path, jump straight to the pro path, or send an agent directly to the compact reference path.
 </div>
 
-<div class="hero-burst">
-  <div class="hero-card hero-card-primary">
-    <strong>Write normal files.</strong><br>
-    HTML in <code>src/</code>, reusable parts in <code>parts/</code>.
+<div class="comparison-strip">
+  <div class="comparison-item">
+    <strong>Simpler than framework-heavy stacks</strong>
+    Plain files, fixed structure, and less setup friction.
   </div>
-  <div class="hero-card">
-    <strong>Build fast.</strong><br>
-    htmlRocket writes the site into <code>final/</code>.
+  <div class="comparison-item">
+    <strong>Less machinery than Node-first workflows</strong>
+    No bundler stack required for the core workflow.
   </div>
-  <div class="hero-card">
-    <strong>Deploy simply.</strong><br>
-    Ship the built output with a boring static-hosting workflow.
+  <div class="comparison-item">
+    <strong>More direct than giant static-site platforms</strong>
+    Route shells, parts, and a built output directory you can reason about.
   </div>
 </div>
 
