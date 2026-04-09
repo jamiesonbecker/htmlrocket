@@ -176,8 +176,8 @@ built-in web server yet, but you can use any web server you want, and
 htmlRocket will automatically rebuild your site when any of the source files
 change, and automatically upload the changes to your web server, S3, or CDN.
 
-For example, you could use ` + "`aws s3 sync`" + ` to upload your site to S3,
-and then use ` + "`aws cloudfront create-invalidation`" + ` to invalidate the
+For example, you could use `aws s3 sync` to upload your site to S3,
+and then use `aws cloudfront create-invalidation` to invalidate the
 CloudFront cache.
 
 
@@ -227,7 +227,7 @@ A command to run after your site has been generated.
 This is useful for things like uploading the site
 to S3, invalidating the CloudFront cache, etc. The command is run in a shell
 with the current working directory set to the current directory. The command
-must be a single line, but you can use ` + "`&&`" + ` to run multiple commands
+must be a single line, but you can use `&&` to run multiple commands
 on one line. For example, the following command will upload the site to S3 and
 then invalidate the CloudFront cache:
 
