@@ -36,7 +36,8 @@ To create a site in an empty directory, run:
 htmlrocket --setup
 ```
 
-This creates the expected folders and starts watching for changes.
+This creates the expected folders, builds the site, starts watching for
+changes, and serves `final/` on `http://localhost:8080/`.
 
 If you want to build once and exit without watching, use:
 
@@ -53,8 +54,17 @@ htmlrocket --setup --once
 ## Command Line Switches
 
 - `--setup` creates the expected folders and starter files if they do not exist
-- `--once` builds the site one time and exits without starting the watcher
+- `--once` builds the site one time and exits without starting the watcher or server
+- `--host` changes the bind address for the built-in server
+- `--port` changes the built-in server port
+- `--no-live-reload` disables browser reload injection in dev mode
 - `--help` prints the embedded README and usage help
+
+## Commands
+
+- `htmlrocket` or `htmlrocket dev` builds, watches, and serves locally
+- `htmlrocket build` builds once and exits
+- `htmlrocket serve` serves the existing `final/` directory
 
 
 ## Contributing

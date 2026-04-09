@@ -12,6 +12,9 @@ This page is a compact reference for automated readers and tools.
 ```sh
 htmlrocket --setup
 htmlrocket
+htmlrocket dev
+htmlrocket build
+htmlrocket serve
 htmlrocket --once
 htmlrocket --setup --once
 htmlrocket --help
@@ -20,7 +23,10 @@ htmlrocket --help
 ## Command Switches
 
 - `--setup`: create expected folders and starter files if missing
-- `--once`: build once and exit without the watcher
+- `--once`: build once and exit without watcher or server
+- `--host`: set bind address for the built-in server
+- `--port`: set port for the built-in server
+- `--no-live-reload`: disable dev-only browser reload injection
 - `--help`: print built-in help text
 
 ## Output Rules
@@ -56,9 +62,16 @@ htmlrocket --help
 
 ## Watcher Behavior
 
-- normal `htmlrocket` builds once and then watches `src/` and `parts/`
+- normal `htmlrocket` / `htmlrocket dev` builds once, starts the server, and then watches `src/` and `parts/`
 - rebuilds the whole site on relevant file changes
 - whole-site rebuilds are intentional design, not an accidental limitation
+
+## Built-In Server Behavior
+
+- serves from `final/`
+- resolves clean URLs like `/about/` to `final/about/index.html`
+- does not expose directory listings
+- injects a live-reload script only in dev-mode HTML responses, not into files on disk
 
 ## Recommended Human Pages
 

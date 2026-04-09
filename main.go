@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"io/fs"
 	"io/ioutil"
 	"log"
@@ -16,7 +15,6 @@ import (
 	_ "embed"
 
 	"github.com/remeh/sizedwaitgroup"
-	"github.com/rjeczalik/notify"
 	"github.com/russross/blackfriday/v2"
 	"gopkg.in/yaml.v2"
 )
@@ -396,7 +394,7 @@ func processPage(srcListing *[]FileMetadata, srcDir, filePath string, file fs.Fi
 	// fmt.Println(Blue+"[+]"+Reset, Blue+baseFilename+Reset)
 
 	// write the content to the finalFilename file
-	err = ioutil.WriteFile(finalFilename, []byte(content), 0644)
+	err = writeFileAtomically(finalFilename, []byte(content), 0644)
 	if err != nil {
 		log.Println(Red + "error during processPage(4): " + err.Error() + "; this is frequently the case if the parent directory wasn't created." + Reset)
 	}
@@ -504,7 +502,7 @@ func writeSiteConfig() error {
 			fmt.Println(Red + "error during writeSiteConfig(1): " + err.Error() + Reset)
 		}
 
-		err = ioutil.WriteFile(ConfigFilename, configFile, 0644)
+		err = writeFileAtomically(ConfigFilename, configFile, 0644)
 		if err != nil {
 			fmt.Println(Red + "error during writeSiteConfig(2): " + err.Error() + Reset)
 		}
@@ -515,150 +513,6 @@ func writeSiteConfig() error {
 
 	return nil
 
-}
-
-func exitIfMissingDir(dirName string) {
-
-	// print README to stdout
-	fmt.Println(README)
-	fmt.Println(Red + "error: " + dirName + " does not exist" + Reset)
-	fmt.Println(getUsage())
-	os.Exit(1)
-}
-
-type CLIOptions struct {
-	Help  bool
-	Once  bool
-	Setup bool
-}
-
-func getUsage() string {
-	return `usage: htmlrocket [--setup] [--once] [--help]
-
-  --setup   create the expected site folders and starter files if missing
-  --once    build once and exit without watching for changes
-  --help    show this help text`
-}
-
-func parseArgs(args []string) (CLIOptions, error) {
-	options := CLIOptions{}
-
-	for _, arg := range args[1:] {
-		switch arg {
-		case "--help", "-h":
-			options.Help = true
-		case "--once":
-			options.Once = true
-		case "--setup":
-			options.Setup = true
-		default:
-			return options, fmt.Errorf("unknown argument: %s", arg)
-		}
-	}
-
-	return options, nil
-}
-
-func parseCommandLine() (CLIOptions, string, string, string) {
-
-	var err error
-	options, err := parseArgs(os.Args)
-	if err != nil {
-		fmt.Println(Red + err.Error() + Reset)
-		fmt.Println(getUsage())
-		os.Exit(1)
-	}
-
-	if options.Help {
-		fmt.Println(README)
-		fmt.Println(getUsage())
-		os.Exit(0)
-	}
-
-	srcDir := "src/"
-	partsDir := "parts/"
-	finalDir := "final/"
-	ConfigDir = "htmlrocket/"
-
-	// if srcDir, partsDir, finalDir, or ConfigDir do not exist,
-	// and if the user is not running the "--setup" command,
-	// then exit with an error message and usage information
-	// check for --setup
-	if !options.Setup {
-		for _, dir := range []string{srcDir, partsDir, finalDir, ConfigDir} {
-			if _, err := os.Stat(dir); err != nil {
-				exitIfMissingDir(dir)
-			}
-		}
-	} else {
-
-		// write README to README.md (overwrite if it already exists)
-		err = ioutil.WriteFile("README.md", []byte(README), 0644)
-		if err != nil {
-			fmt.Println(Orange + "warning: " + err.Error() + Reset)
-		}
-
-		// also print README to stdout
-		fmt.Println(README)
-
-	}
-
-	// write out a .gitignore if one doesn't exist:
-	if _, err := os.Stat(".gitignore"); os.IsNotExist(err) {
-		err = ioutil.WriteFile(".gitignore", []byte(`# .gitignore
-# ignore final built directory
-final/
-
-# ignore backend configuration
-backend.yaml
-
-# ignore cache, log, and temporary files
-cache/
-*.sw?
-*.DS_Store
-__MACOSX
-.bundle/
-vendor/
-*~
-*.log
-*.tmp
-*.bak
-*.orig
-*.rej
-*.pyc
-*.pyo
-`), 0644)
-		if err != nil {
-			fmt.Println(Orange + "warning: " + err.Error() + Reset)
-		}
-	}
-
-	if _, err := os.Stat(ConfigDir); err != nil {
-		fmt.Println(OrangeBG+"warning:", ConfigDir, "does not exist, creating..", Reset)
-		os.MkdirAll(ConfigDir, 0755)
-	}
-
-	if _, err := os.Stat(partsDir); err != nil {
-		fmt.Println(OrangeBG+"warning:", partsDir, "does not exist, creating..", Reset)
-		os.MkdirAll(partsDir, 0755)
-	}
-
-	if _, err := os.Stat(srcDir); err != nil {
-		fmt.Println(OrangeBG+"warning:", srcDir, "does not exist, creating..", Reset)
-		os.MkdirAll(srcDir, 0755)
-	}
-
-	if _, err := os.Stat(finalDir); err != nil {
-		fmt.Println(OrangeBG+"warning:", finalDir, "does not exist, creating..", Reset)
-		os.MkdirAll(finalDir, 0755)
-	}
-
-	// remove trailing slashes from the directories
-	srcDir = strings.TrimSuffix(srcDir, "/")
-	partsDir = strings.TrimSuffix(partsDir, "/")
-	finalDir = strings.TrimSuffix(finalDir, "/")
-
-	return options, srcDir, partsDir, finalDir
 }
 
 func mainProcessLoop(srcDir, partsDir, finalDir string) error {
@@ -825,7 +679,7 @@ func writeFrontMatterDatabaseToSrcDir(srcDir string) {
 	if err != nil {
 		log.Fatal(Red + "error during writeFrontMatterDatabaseToSrcDir(1): " + err.Error() + Reset)
 	}
-	err = ioutil.WriteFile(filepath.Join(ConfigDir, "frontmatters.yaml"), frontMatterBytes, 0644)
+	err = writeFileAtomically(filepath.Join(ConfigDir, "frontmatters.yaml"), frontMatterBytes, 0644)
 	if err != nil {
 		log.Fatal(Red + "error during writeFrontMatterDatabaseToSrcDir(2): " + err.Error() + Reset)
 	}
@@ -876,34 +730,6 @@ func convertToHtml(markdown string) string {
 
 }
 
-func _copyFile(source, destination string) error {
-	sourceFile, err := os.Open(source)
-	if err != nil {
-		return err
-	}
-	defer sourceFile.Close()
-
-	destinationFile, err := os.Create(destination)
-	if err != nil {
-		return err
-	}
-	defer destinationFile.Close()
-
-	_, err = io.Copy(destinationFile, sourceFile)
-	if err != nil {
-		return err
-	}
-
-	// slower, but more reliable
-	if false {
-		err = destinationFile.Sync()
-		if err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
 func copyFile(source, destination string) error {
 	// copy file from source to destination, but only if the source file is newer
 	// than the destination file.
@@ -935,96 +761,13 @@ func copyFile(source, destination string) error {
 	// get the destination file info
 	destinationInfo, err := os.Stat(destination)
 	if err != nil {
-		return _copyFile(source, destination)
+		return copyFileAtomically(source, destination, sourceInfo.Mode())
 	}
 
 	// if the source file is newer than the destination file, copy it
 	if sourceInfo.ModTime().After(destinationInfo.ModTime()) {
-		return _copyFile(source, destination)
+		return copyFileAtomically(source, destination, sourceInfo.Mode())
 	}
 
 	return nil
-}
-
-func main() {
-
-	fmt.Println("\n"+Green+"[i] htmlrocket", version+Reset)
-	fmt.Println("")
-
-	// Get the src directory and the parts directory from the command line.
-	options, srcDir, partsDir, finalDir := parseCommandLine()
-
-	// start the main process loop
-	err := mainProcessLoop(srcDir, partsDir, finalDir)
-	if err != nil {
-		log.Fatal(Red + "error during main(1): " + err.Error() + Reset)
-	}
-
-	if options.Once {
-		fmt.Println(Orange+"[i]"+Reset, Orange+"Build finished; exiting because --once was set."+Reset)
-		return
-	}
-
-	// watch for changes to the src or parts directory
-	// and rebuild the site when changes are detected
-
-	fmt.Println(Orange+"[i]"+Reset, Orange+"Watching for changes..."+Reset)
-
-	// only process when the following events occur:
-	//  * close_write
-	//  * moved_to
-	//  * moved_from
-	//  * delete
-	// unfortunately, these events don't exactly line up with fsnotify, and the author won't accept a PR to fix it
-
-	// so, switching to the notify library, which does have the correct events
-	// we need to watch only the src and parts directories, and not the final directory
-	// also, ignore changes to dotfiles.
-
-	c := make(chan notify.EventInfo, 1)
-
-	// watch the src directory (recursively)
-	if err := notify.Watch(srcDir+"/...", c, notify.InMovedFrom, notify.InMovedTo, notify.Remove, notify.InCloseWrite); err != nil {
-		log.Fatal(Red + "error during NotifyWatch on srcDir: " + err.Error() + Reset)
-	}
-	defer notify.Stop(c)
-
-	// watch the parts directory (recursively)
-	if err := notify.Watch(partsDir+"/...", c, notify.InMovedFrom, notify.InMovedTo, notify.Remove, notify.InCloseWrite); err != nil {
-		log.Fatal(Red + "error during NotifyWatch on partsDir: " + err.Error() + Reset)
-	}
-	defer notify.Stop(c)
-
-	// Wait for events.
-	for ei := range c {
-
-		baseFilename := filepath.Base(ei.Path())
-
-		// ignore dotfiles
-		if strings.HasPrefix(baseFilename, ".") {
-			continue
-		}
-
-		if strings.HasSuffix(baseFilename, "~") ||
-			strings.HasSuffix(baseFilename, ".swp") ||
-			strings.HasSuffix(baseFilename, ".swx") ||
-			strings.HasSuffix(baseFilename, ".swo") ||
-			strings.HasSuffix(baseFilename, ".swm") {
-			// delay the rebuild, to allow for multiple changes to be detected
-			time.Sleep(50 * time.Millisecond)
-		}
-
-		fmt.Println(Orange+"Detected event:", ei.Event(), "on file:", ei.Path()+Reset)
-
-		// delay the build in order to allow things to "settle"
-		time.Sleep(50 * time.Millisecond)
-
-		// call the main process loop
-		err := mainProcessLoop(srcDir, partsDir, finalDir)
-		if err != nil {
-			log.Fatal(Red + "error during main(2): " + err.Error() + Reset)
-		}
-
-	}
-
 }
