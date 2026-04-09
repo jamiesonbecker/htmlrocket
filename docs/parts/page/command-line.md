@@ -53,6 +53,9 @@ htmlrocket build
 Builds the site, watches `src/` and `parts/`, serves `final/`, and enables
 live reload by default.
 
+CSS changes can swap in place. HTML, Markdown, JS, and parts changes reload
+the page after a successful rebuild.
+
 ### `htmlrocket build`
 
 Builds once and exits.

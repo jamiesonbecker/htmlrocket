@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"path/filepath"
+	"strings"
 
 	"github.com/rjeczalik/notify"
 )
@@ -39,6 +41,8 @@ func runDev(options CLIOptions, srcDir, partsDir, finalDir string) error {
 
 	go func() {
 		err := watchForChanges(srcDir, partsDir, func(ei notify.EventInfo) error {
+			reloadHint := inferReloadHint(srcDir, partsDir, finalDir, ei.Path())
+
 			server.NotifyBuilding()
 
 			if err := runBuild(srcDir, partsDir, finalDir); err != nil {
@@ -48,7 +52,7 @@ func runDev(options CLIOptions, srcDir, partsDir, finalDir string) error {
 				return nil
 			}
 
-			server.NotifyReload()
+			server.NotifyReloadPath(reloadHint)
 			server.NotifyWatching()
 			return nil
 		})
@@ -62,6 +66,31 @@ func runDev(options CLIOptions, srcDir, partsDir, finalDir string) error {
 		return nil
 	}
 	return err
+}
+
+func inferReloadHint(srcDir, partsDir, _ string, changedPath string) string {
+	if strings.HasPrefix(changedPath, partsDir+string(filepath.Separator)) || changedPath == partsDir {
+		return "reload"
+	}
+
+	if !strings.HasPrefix(changedPath, srcDir+string(filepath.Separator)) && changedPath != srcDir {
+		return "reload"
+	}
+
+	relativePath := strings.TrimPrefix(changedPath, srcDir)
+	if relativePath == "" {
+		return "reload"
+	}
+
+	ext := strings.ToLower(filepath.Ext(relativePath))
+	switch ext {
+	case ".css":
+		return "css:" + filepath.ToSlash(filepath.Join("/", relativePath))
+	case ".html", ".md", ".js":
+		return "reload"
+	default:
+		return "reload"
+	}
 }
 
 func main() {

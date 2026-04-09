@@ -66,6 +66,10 @@ htmlrocket --setup --once
 - `htmlrocket build` builds once and exits
 - `htmlrocket serve` serves the existing `final/` directory
 
+In dev mode, htmlRocket injects a browser helper only into served HTML
+responses. CSS edits can update in place; page, Markdown, JS, and parts changes
+trigger a page reload after a successful rebuild.
+
 
 ## Contributing
 If you find a bug or have a feature request, please create an issue on GitHub.

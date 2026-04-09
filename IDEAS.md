@@ -26,6 +26,28 @@ Why it matters:
 - starts to define what the dev overlay should become
 - easy to overbuild if this is not scoped tightly
 
+## Automatic Menu Building
+
+Question:
+Should htmlRocket generate navigation structures automatically from page front
+matter or directory layout?
+
+Why it matters:
+- could remove a lot of repetitive nav maintenance
+- needs a clear content model first: ordering, labels, hidden pages, sections
+- belongs in static-site ergonomics, but only with a small predictable shape
+
+## Date-Oriented Blog Building
+
+Question:
+Should blog behavior start as a tiny convention around front matter like
+`date`, `draft`, and `tags`, with generated index/archive pages?
+
+Why it matters:
+- strong fit for the product direction
+- easy to overcomplicate if it becomes a generic publishing engine
+- should probably start as one narrow static-first feature set
+
 ## Server Header Policy
 
 Question:
@@ -50,4 +72,3 @@ server cleanly with a final log line?
 Why it matters:
 - useful polish
 - not hard, but not essential to the current core
-

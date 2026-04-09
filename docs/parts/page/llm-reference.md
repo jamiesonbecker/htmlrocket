@@ -72,6 +72,7 @@ htmlrocket --help
 - resolves clean URLs like `/about/` to `final/about/index.html`
 - does not expose directory listings
 - injects a live-reload script only in dev-mode HTML responses, not into files on disk
+- swaps linked local CSS in place when possible, otherwise reloads the page
 
 ## Recommended Human Pages
 

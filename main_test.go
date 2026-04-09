@@ -453,9 +453,29 @@ func TestLiveReloadScriptMentionsBuildLifecycleEvents(t *testing.T) {
 	server.server.Handler.ServeHTTP(rec, req)
 
 	body := rec.Body.String()
-	for _, fragment := range []string{"building", "watching", "build-error", "reload"} {
+	for _, fragment := range []string{"building", "watching", "build-error", "reload", "swapStylesheet", "css updated"} {
 		if !strings.Contains(body, fragment) {
 			t.Fatalf("live reload script missing %q: %q", fragment, body)
+		}
+	}
+}
+
+func TestInferReloadHintUsesCSSSwapForSourceStylesheets(t *testing.T) {
+	got := inferReloadHint("src", "parts", "final", filepath.Join("src", "css", "site.css"))
+	want := "css:/css/site.css"
+	if got != want {
+		t.Fatalf("inferReloadHint() = %q, want %q", got, want)
+	}
+}
+
+func TestInferReloadHintUsesFullReloadForPartsAndMarkdown(t *testing.T) {
+	for _, changed := range []string{
+		filepath.Join("parts", "layout.html"),
+		filepath.Join("src", "post.md"),
+		filepath.Join("src", "app.js"),
+	} {
+		if got := inferReloadHint("src", "parts", "final", changed); got != "reload" {
+			t.Fatalf("inferReloadHint(%q) = %q, want reload", changed, got)
 		}
 	}
 }

@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	_ "embed"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -15,6 +16,9 @@ import (
 
 const liveReloadEventsPath = "/__htmlrocket/events"
 const liveReloadScriptPath = "/__htmlrocket/live-reload.js"
+
+//go:embed dev_reload.js
+var embeddedDevReloadScript string
 
 type devEvent struct {
 	Name string
@@ -105,6 +109,17 @@ func (ds *DevServer) NotifyReload() {
 	ds.hub.broadcast(devEvent{Name: "reload", Data: "reload"})
 }
 
+func (ds *DevServer) NotifyReloadPath(path string) {
+	if !ds.liveReload {
+		return
+	}
+	if path == "" {
+		ds.NotifyReload()
+		return
+	}
+	ds.hub.broadcast(devEvent{Name: "reload", Data: path})
+}
+
 func (ds *DevServer) NotifyBuilding() {
 	if !ds.liveReload {
 		return
@@ -188,35 +203,7 @@ func (ds *DevServer) handleLiveReloadScript(w http.ResponseWriter, r *http.Reque
 	}
 
 	w.Header().Set("Content-Type", "application/javascript; charset=utf-8")
-	_, _ = w.Write([]byte(`(() => {
-  const badge = document.createElement("div");
-  badge.textContent = "htmlRocket: connecting";
-  badge.setAttribute("data-htmlrocket-live-reload", "true");
-  badge.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:2147483647;padding:8px 10px;border-radius:999px;background:#111;color:#fff;font:12px/1.2 monospace;opacity:.85;box-shadow:0 4px 18px rgba(0,0,0,.2)";
-  const setState = (text, ok) => {
-    badge.textContent = text;
-    badge.style.background = ok ? "#0b6e4f" : "#7a1f1f";
-  };
-  const mount = () => {
-    if (!document.body || document.querySelector("[data-htmlrocket-live-reload]")) return;
-    document.body.appendChild(badge);
-  };
-  mount();
-  document.addEventListener("DOMContentLoaded", mount, { once: true });
-  const stream = new EventSource("` + liveReloadEventsPath + `");
-  stream.addEventListener("open", () => setState("htmlRocket: watching", true));
-  stream.addEventListener("error", () => setState("htmlRocket: reconnecting", false));
-  stream.addEventListener("building", () => setState("htmlRocket: building", true));
-  stream.addEventListener("watching", () => setState("htmlRocket: watching", true));
-  stream.addEventListener("build-error", (event) => {
-    const detail = event.data ? ": " + event.data : "";
-    setState("htmlRocket: build error" + detail, false);
-  });
-  stream.addEventListener("reload", () => {
-    setState("htmlRocket: reloading", true);
-    window.location.reload();
-  });
-})();`))
+	_, _ = w.Write([]byte(embeddedDevReloadScript))
 }
 
 func (ds *DevServer) handleStatic(w http.ResponseWriter, r *http.Request) {
