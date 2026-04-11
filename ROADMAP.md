@@ -2,6 +2,11 @@
 
 This roadmap is here to keep htmlRocket ambitious without letting it become a pile of unrelated products.
 
+There is now also a separate broader-platform direction under discussion. That
+work should tighten htmlRocket's definition, not dilute it. If a feature starts
+pulling toward distributed multi-tenant runtime-platform behavior, that likely
+belongs in a sibling product rather than in htmlRocket itself.
+
 The core idea should stay simple:
 
 - one binary
@@ -213,6 +218,10 @@ The wrong kind of plugin system would turn htmlRocket into:
 - an unbounded runtime ecosystem
 
 If plugin work happens, it should start with deterministic build-time hooks.
+
+If broader build/dev/prod runtime plugins become important, that likely points
+to the sibling platform direction rather than to unlimited growth inside
+htmlRocket itself.
 
 ## Recommended Phases
 

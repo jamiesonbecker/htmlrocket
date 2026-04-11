@@ -1,74 +1,136 @@
-# Ideas
+# IDEAS
 
-These are the next worthwhile directions after the current dev-server work.
-They look useful, but they are product choices rather than obvious baseline
-implementation work.
+This file now focuses on htmlRocket itself.
 
-## Watcher Coalescing
+The broader distributed, agent-first, multi-tenant runtime direction looks like
+a separate product and should not blur the purpose of this repository.
 
-Question:
-Should repeated editor events be collapsed into a short debounce window so one
-save only triggers one rebuild?
+That broader work now starts here:
 
-Why it matters:
-- reduces noisy double rebuilds from some editors
-- changes dev feel more than architecture
-- needs a deliberate behavior choice, not a blind implementation
+- [AGENT_PLATFORM_VISION.md](../AGENT_PLATFORM_VISION.md)
 
-## Browser Error UX
+## What htmlRocket Is
 
-Question:
-When a rebuild fails, should the browser badge only show status, or should it
-also show a short visible error summary and let the last good page remain?
+htmlRocket should stay:
 
-Why it matters:
-- improves the current build-error state
-- starts to define what the dev overlay should become
-- easy to overbuild if this is not scoped tightly
+- static-first
+- local-first
+- simple to explain
+- fast to rebuild
+- easy to serve
+- pleasant in development
 
-## Automatic Menu Building
+The core loop is:
 
-Question:
-Should htmlRocket generate navigation structures automatically from page front
-matter or directory layout?
+1. write files
+2. build
+3. watch
+4. serve
+5. reload
 
-Why it matters:
-- could remove a lot of repetitive nav maintenance
-- needs a clear content model first: ordering, labels, hidden pages, sections
-- belongs in static-site ergonomics, but only with a small predictable shape
+## What Still Belongs Here
 
-## Date-Oriented Blog Building
+These still look like strong fits for htmlRocket itself:
 
-Question:
-Should blog behavior start as a tiny convention around front matter like
-`date`, `draft`, and `tags`, with generated index/archive pages?
+- dev-server polish
+- watcher coalescing
+- browser-visible build errors
+- header/cache policy for dev vs serve
+- graceful shutdown
+- content graph / collection model for pages
+- automatic menu generation
+- static blog and publishing helpers
+- deterministic build plugins
+- lightweight dev-mode authoring helpers if they stay local-first
 
-Why it matters:
-- strong fit for the product direction
-- easy to overcomplicate if it becomes a generic publishing engine
-- should probably start as one narrow static-first feature set
+## What Does Not Need To Be Forced Into This Repo
 
-## Server Header Policy
+These now look like a sibling-product direction rather than the next natural
+phase of htmlRocket:
 
-Question:
-What header behavior should the built-in server use in dev mode versus plain
-serve mode?
+- multi-tenant orchestration
+- multi-company control planes
+- multi-domain / multi-TLS platform behavior by default
+- distributed worker fabrics
+- NATS-native runtime orchestration
+- generalized prod request handling platform
+- broad microservice / lambda / workers replacement scope
+- agent-native multi-service coordination as the primary product story
 
-Candidates:
-- strong no-cache in dev mode
-- conservative content types and cache defaults in serve mode
-- possibly explicit handling for `.html`, assets, and source maps later
+## Current In-Repo Design Themes
 
-Why it matters:
-- affects browser behavior directly
-- belongs in the server design, not as a patchwork later
+### 1. Content Graph / Collections
 
-## Graceful Shutdown
+Menus and blog helpers still look like one coherent feature family.
 
-Question:
-Do you want explicit signal handling so `Ctrl-C` shuts down the watcher and HTTP
-server cleanly with a final log line?
+Likely normalized page metadata:
 
-Why it matters:
-- useful polish
-- not hard, but not essential to the current core
+- source path
+- output path
+- title
+- date
+- draft
+- tags
+- nav label
+- nav order
+- section
+- visibility flags
+
+Likely direction:
+
+- hybrid directory + front matter model
+- directory gives defaults
+- front matter refines and overrides
+
+### 2. Static Publishing Conveniences
+
+Strong future fits:
+
+- menu generation
+- section navigation
+- blog indexes
+- archive pages
+- recent-post helpers
+- related-post helpers
+- RSS
+- sitemap
+
+These should remain static-first and deterministic.
+
+### 3. Local Authoring Helpers
+
+In-browser editing is still attractive, but only if it stays clearly in the
+local/dev-authoring space.
+
+Good constraints:
+
+- local-only first
+- dev-mode only first
+- atomic saves
+- rebuild after save
+- clear source-of-truth rules
+
+If this grows into a full collaborative/editor product, it probably belongs in
+the sibling platform instead.
+
+### 4. Plugin Surface
+
+If htmlRocket gets plugins, the in-repo bias should stay small:
+
+- build plugins first
+- deterministic behavior
+- metadata enrichment
+- generated pages/collections
+- maybe narrow dev-mode helpers later
+
+The plugin system here should support htmlRocket's core loop, not turn the
+project into a general distributed runtime.
+
+## Near-Term Questions
+
+- What is the smallest useful collection model for menus and blogs?
+- Should watcher coalescing happen before broader content features?
+- How much local authoring should live in htmlRocket before it becomes a
+  different product?
+- What is the smallest plugin surface that helps build/static publishing without
+  changing the repo's identity?

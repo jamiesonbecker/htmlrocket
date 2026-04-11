@@ -4,6 +4,10 @@ htmlRocket is a fast static-site generator for people who want to write normal
 HTML, sprinkle in Markdown where it helps, reuse partials, and get clean output
 without adopting a heavy framework.
 
+It is intentionally static-first and local-first. The goal is to make building,
+watching, serving, and publishing static sites pleasant without turning the
+tool into a whole distributed application platform.
+
 You put pages in `src/`, reusable pieces in `parts/`, and htmlRocket builds the
 site into `final/`.
 
