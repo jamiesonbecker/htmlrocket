@@ -11,6 +11,8 @@ tool into a whole distributed application platform.
 You put pages in `src/`, reusable pieces in `parts/`, and htmlRocket builds the
 site into `final/`.
 
+For the upcoming module split/refactor, see [Refactor Handoff](./REFACTOR_HANDOFF.md).
+
 
 ## Getting Started
 
