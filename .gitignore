@@ -13,7 +13,6 @@ cache/
 *.DS_Store
 __MACOSX
 .bundle/
-vendor/
 *~
 *.log
 *.tmp
@@ -23,5 +22,4 @@ vendor/
 *.pyc
 *.pyo
 
-build.sh
-htmlrocket
+/htmlrocket

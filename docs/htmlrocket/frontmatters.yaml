@@ -1,0 +1,50 @@
+src/command-line.html:
+  description: Every htmlRocket switch, in one short page.
+  title: Command Line
+src/configuration.html:
+  description: The fixed config file and the settings that matter.
+  title: Configuration
+src/deployment.html:
+  description: Ship the built site with simple sync and publish commands.
+  title: Deployment
+src/example-site.html:
+  description: A practical project shape for pages, parts, and assets.
+  title: Example Site
+src/for-agents.html:
+  description: Quick reference for agents and LLM tools working on htmlRocket sites.
+  title: For Agents
+src/front-matter.html:
+  description: The simple page metadata format htmlRocket supports.
+  title: Front Matter
+src/getting-started.html:
+  description: Directory layout, first run, and clean URL linking.
+  title: Getting Started
+src/html-basics.html:
+  description: A simple first HTML page, basic tags, and how to preview it locally.
+  title: HTML Basics
+src/index.html:
+  description: Build websites with plain HTML, reusable parts, and simple static output.
+  title: htmlRocket
+src/install.html:
+  description: Build from source, use Go, or download the hosted Linux binary.
+  title: Install
+src/llm-reference.html:
+  description: Compact machine-friendly reference for htmlRocket behavior and docs
+    navigation.
+  title: LLM Reference
+src/parts-and-layouts.html:
+  description: How placeholders, nesting, and page shells fit together.
+  title: Parts And Layouts
+src/sharp-edges.html:
+  description: The behaviors that are easy to forget until they bite.
+  title: Sharp Edges
+src/starter-site.html:
+  description: Copy-paste starter files for a first website, with CSS and a simple
+    art gallery.
+  title: Starter Site
+src/why-pros.html:
+  description: Why htmlRocket works well for real static sites, not just first projects.
+  title: Why Pros Use htmlRocket
+src/your-first-website.html:
+  description: Start here if you want to make a simple website and see it right away.
+  title: Your First Website

@@ -1,0 +1,10 @@
+global_front_matter:
+  base_url: /
+
+never_convert_index_to_subdirs: false
+post_build_command: ""
+max_process_file_size: 50000
+processed_extensions:
+  - html
+  - md
+  - css
