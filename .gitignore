@@ -21,6 +21,7 @@ __MACOSX
 *.rej
 *.pyc
 *.pyo
+.codex
 .codex/
 
 /htmlrocket

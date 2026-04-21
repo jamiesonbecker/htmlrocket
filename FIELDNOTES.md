@@ -24,4 +24,4 @@
     `.codex/` directory
   - this is local tool scratch, not source material
 - Change:
-  - added `.codex/` to `.gitignore`
+  - added `.codex` and `.codex/` to `.gitignore`
