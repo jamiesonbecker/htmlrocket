@@ -25,3 +25,14 @@
   - this is local tool scratch, not source material
 - Change:
   - added `.codex` and `.codex/` to `.gitignore`
+
+## 2026-04-21 — Run 00003 — remove checked-in vendoring
+
+- Scope:
+  - remove the tracked Go `vendor/` tree from the source repo and stop
+    encouraging vendoring in scaffolded site `.gitignore` files
+- Findings:
+  - the repo still carried a checked-in Go `vendor/` tree
+  - `cli.go` still suggested `vendor/` in scaffolded `.gitignore`
+- Validation:
+  - run standalone repo tests without vendored source after removal

@@ -166,16 +166,15 @@ final/
 # ignore backend configuration
 backend.yaml
 
-# ignore cache, log, and temporary files
-cache/
-*.sw?
-*.DS_Store
-__MACOSX
-.bundle/
-vendor/
-*~
-*.log
-*.tmp
+	# ignore cache, log, and temporary files
+	cache/
+	*.sw?
+	*.DS_Store
+	__MACOSX
+	.bundle/
+	*~
+	*.log
+	*.tmp
 *.bak
 *.orig
 *.rej
